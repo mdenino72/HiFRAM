@@ -1,0 +1,2229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HiFRAM — Online Help &amp; Complete User Manual (v0.9.1)</title>
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-ink: #171512;
+      --bg-panel: #1e1b18;
+      --bg-card: #25211d;
+      --bg-card-alt: rgba(255, 255, 255, 0.035);
+      --paper: #f1eee7;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #f5a623;
+      --accent-soft: rgba(245, 166, 35, 0.14);
+      --primary: #0284c7;
+      --primary-light: #38bdf8;
+      --rust: #b8502f;
+      --green: #22c55e;
+      --red: #ef4444;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.2);
+      --asp-I: #2563eb;
+      --asp-O: #dc2626;
+      --asp-P: #0891b2;
+      --asp-R: #7c3aed;
+      --asp-C: #16a34a;
+      --asp-T: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 74px;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-ink);
+      color: var(--text-primary);
+      line-height: 1.62;
+      font-size: 14.5px;
+    }
+
+    /* Top Header Bar */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 24px;
+      background: rgba(23, 21, 18, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-group img {
+      width: 28px;
+      height: 28px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(245, 166, 35, 0.35);
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .search-bar-wrap {
+      flex: 1;
+      max-width: 460px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 68px 7px 34px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 1px 6px;
+      pointer-events: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .video-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .video-badge {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 6px;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .btn-action:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: var(--accent);
+    }
+
+    .btn-action.primary {
+      background: var(--primary);
+      border-color: var(--primary-light);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .btn-action.primary:hover {
+      background: #0369a1;
+    }
+
+    /* Main Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      max-width: 1480px;
+      margin: 0 auto;
+      min-height: calc(100vh - 58px);
+    }
+
+    /* Sticky Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 58px;
+      height: calc(100vh - 58px);
+      overflow-y: auto;
+      padding: 20px 16px 32px;
+      border-right: 1px solid var(--border);
+      background: var(--bg-panel);
+      scrollbar-width: thin;
+    }
+
+    .toc-group-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 18px 0 6px 8px;
+    }
+
+    .toc-group-title:first-child {
+      margin-top: 0;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 5px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background 0.12s, color 0.12s;
+      border-left: 2px solid transparent;
+    }
+
+    .toc-link:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+    }
+
+    .toc-link.active {
+      background: rgba(245, 166, 35, 0.12);
+      color: var(--accent);
+      border-left-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .toc-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      opacity: 0.65;
+      min-width: 18px;
+    }
+
+    /* Content Area */
+    .content {
+      padding: 32px 44px 80px;
+      max-width: 1080px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(184, 80, 47, 0.16) 0%, rgba(2, 132, 199, 0.12) 100%);
+      border: 1px solid rgba(245, 166, 35, 0.28);
+      border-radius: 12px;
+      padding: 26px 30px;
+      margin-bottom: 32px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-banner h1 {
+      margin: 0 0 8px 0;
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-banner p {
+      margin: 0 0 16px 0;
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 880px;
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .hero-meta-bar strong {
+      color: var(--text-primary);
+    }
+
+    /* Doc Sections */
+    .doc-section {
+      margin-bottom: 44px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .doc-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .doc-section h2 {
+      margin: 0 0 14px 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .doc-section h3 {
+      margin: 24px 0 10px 0;
+      font-size: 16.5px;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+
+    .doc-section h4 {
+      margin: 20px 0 8px 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .doc-section p {
+      margin: 0 0 12px 0;
+      color: var(--text-secondary);
+    }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .info-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-card p, .info-card ul {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .info-card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Callouts */
+    .callout {
+      border-left: 4px solid var(--primary-light);
+      background: rgba(56, 189, 248, 0.08);
+      border-radius: 0 8px 8px 0;
+      padding: 13px 16px;
+      margin: 16px 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .callout.tip {
+      border-left-color: var(--accent);
+      background: rgba(245, 166, 35, 0.09);
+    }
+
+    .callout.warn {
+      border-left-color: var(--red);
+      background: rgba(239, 68, 68, 0.09);
+    }
+
+    .callout strong {
+      color: #fff;
+    }
+
+    /* Aspect Badges */
+    .asp-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      color: #fff;
+      margin-right: 4px;
+    }
+    .asp-I { background: var(--asp-I); }
+    .asp-O { background: var(--asp-O); }
+    .asp-P { background: var(--asp-P); }
+    .asp-R { background: var(--asp-R); }
+    .asp-C { background: var(--asp-C); }
+    .asp-T { background: var(--asp-T); }
+
+    /* Code & Kbd */
+    code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fde68a;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    kbd {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    pre {
+      background: #11100e;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      margin: 12px 0 16px;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: var(--bg-card);
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--accent);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td pre {
+      margin: 4px 0;
+      padding: 8px 10px;
+      font-size: 11.8px;
+      line-height: 1.45;
+    }
+
+    /* Diagram Container */
+    .diagram-box {
+      background: #141210;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin: 16px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .search-empty {
+      display: none;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .content {
+        padding: 24px 18px 60px;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm 12mm;
+      }
+      body {
+        background: #fff !important;
+        color: #111827 !important;
+        font-size: 10pt !important;
+        line-height: 1.46 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .top-header, .sidebar {
+        display: none !important;
+      }
+      .layout {
+        display: block !important;
+      }
+      .content {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .doc-section {
+        margin-bottom: 22px !important;
+      }
+      h1, h2, h3, h4 {
+        color: #0f172a !important;
+        display: block !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+      .section-eyebrow {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+      .info-card, .callout, .diagram-box, tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .info-card, .hero-banner, .diagram-box, table, pre {
+        background: #f8fafc !important;
+        color: #111827 !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      .hero-banner {
+        border: 1px solid #cbd5e1 !important;
+        padding: 16px 18px !important;
+      }
+      .callout {
+        background: #f8fafc !important;
+        color: #111827 !important;
+        border-color: #cbd5e1 !important;
+      }
+      .section-eyebrow, .video-badge {
+        color: #b45309 !important;
+      }
+      p, td, th, li, strong, span {
+        color: #1e293b !important;
+      }
+      .asp-pill {
+        color: #fff !important;
+      }
+      .badge-tag, .brand-badge {
+        background: #e2e8f0 !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+      }
+      th {
+        background: #e2e8f0 !important;
+        color: #0f172a !important;
+      }
+      pre {
+        white-space: pre-wrap !important;
+        overflow-wrap: anywhere !important;
+        overflow-x: visible !important;
+        font-size: 8pt !important;
+        padding: 8px 10px !important;
+      }
+      td pre {
+        font-size: 7.4pt !important;
+        padding: 6px 8px !important;
+        line-height: 1.38 !important;
+      }
+      td, th {
+        padding: 7px 8px !important;
+        font-size: 9pt !important;
+      }
+      td:last-child pre {
+        min-width: 165px !important;
+      }
+      code {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        overflow-wrap: break-word !important;
+      }
+      kbd {
+        background: #e2e8f0 !important;
+        color: #0f172a !important;
+        border-color: #94a3b8 !important;
+      }
+      a {
+        color: #0369a1 !important;
+        text-decoration: underline !important;
+      }
+      .btn-action {
+        background: #e2e8f0 !important;
+        color: #0f172a !important;
+        border-color: #94a3b8 !important;
+        text-decoration: none !important;
+      }
+      .table-wrap {
+        overflow: visible !important;
+      }
+      .info-card {
+        overflow-wrap: anywhere !important;
+      }
+      .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+      .diagram-box svg text[fill="#ffffff"],
+      .diagram-box svg text[fill="#f8fafc"],
+      .diagram-box svg text[fill="#cbd5e1"],
+      .diagram-box svg text[fill="#94a3b8"],
+      .diagram-box svg text[fill="#e2e8f0"] {
+        fill: #0f172a !important;
+      }
+      .diagram-box svg text[fill="#93c5fd"] { fill: #1d4ed8 !important; }
+      .diagram-box svg text[fill="#fca5a5"] { fill: #b91c1c !important; }
+      .diagram-box svg text[fill="#86efac"] { fill: #15803d !important; }
+      .diagram-box svg text[fill="#fcd34d"] { fill: #b45309 !important; }
+      .diagram-box svg text[fill="#67e8f9"] { fill: #0e7490 !important; }
+      .diagram-box svg text[fill="#c4b5fd"] { fill: #6d28d9 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Header -->
+  <header class="top-header">
+    <a href="https://hifram-app.web.app/" target="_blank" rel="noopener" class="brand-group" title="Launch HiFRAM Web Application">
+      <img src="icons/favicon.svg" alt="HiFRAM Logo">
+      <div>
+        <div class="brand-title">
+          <span>HiFRAM Online Help</span>
+          <span class="brand-badge">v0.9.1</span>
+        </div>
+        <span class="brand-sub">Hierarchical Functional Resonance Modeler · Complete User Manual</span>
+      </div>
+    </a>
+
+    <div class="search-bar-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="search" id="manualSearchInput" class="search-input" placeholder="Search documentation (e.g. xFMV, modelLookup, api, profileFn, population, breakpoint)..." autocomplete="off">
+      <span class="search-kbd">/</span>
+    </div>
+
+    <div class="header-actions">
+      <a href="#sec-videos" class="btn-action" title="Jump to Video Tutorials Series">
+        <span>🎬</span> Video Tutorials (4)
+      </a>
+      <button type="button" class="btn-action" onclick="window.print()" title="Print or Save Manual as PDF">
+        <span>🖨️</span> Print / PDF
+      </button>
+      <a href="HiFRAM_User_Manual_v0.9.1.pdf" class="btn-action" title="Download PDF User Manual" download><span>📄</span> Download PDF</a>
+      <a href="https://hifram-app.web.app/" target="_blank" rel="noopener" class="btn-action primary" id="btnBackToApp"><span>🚀</span> Launch HiFRAM ↗</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Left Sticky Table of Contents -->
+    <aside class="sidebar" aria-label="Documentation Sections">
+      <div class="toc-group-title">Getting Started</div>
+      <ul class="toc-list">
+        <li><a href="#sec-overview" class="toc-link active"><span class="toc-num">01</span> Overview &amp; Architecture</a></li>
+        <li><a href="#sec-videos" class="toc-link"><span class="toc-num">🎬</span> Video Tutorials Series</a></li>
+        <li><a href="#sec-quickstart" class="toc-link"><span class="toc-num">02</span> Quick-Start Workflow</a></li>
+        <li><a href="#sec-workspace" class="toc-link"><span class="toc-num">03</span> Workspace &amp; Interface</a></li>
+      </ul>
+
+      <div class="toc-group-title">FRAM &amp; Hierarchical Modeling</div>
+      <ul class="toc-list">
+        <li><a href="#sec-aspects" class="toc-link"><span class="toc-num">04</span> Functions &amp; 6 FRAM Aspects</a></li>
+        <li><a href="#sec-couplings" class="toc-link"><span class="toc-num">05</span> Couplings &amp; Sub-Ports</a></li>
+        <li><a href="#sec-hierarchy" class="toc-link"><span class="toc-num">06</span> Multi-Level Hierarchy &amp; OOP</a></li>
+        <li><a href="#sec-populations" class="toc-link"><span class="toc-num">07</span> Populations &amp; Multi-Agent</a></li>
+        <li><a href="#sec-validation" class="toc-link"><span class="toc-num">08</span> Structural Validation Rules</a></li>
+      </ul>
+
+      <div class="toc-group-title">Simulation, Scripting &amp; Data</div>
+      <ul class="toc-list">
+        <li><a href="#sec-simulation" class="toc-link"><span class="toc-num">09</span> FMI Simulation Engine</a></li>
+        <li><a href="#sec-scripting" class="toc-link"><span class="toc-num">10</span> ES6 Scripting &amp; Runtime API</a></li>
+        <li><a href="#sec-csv-lookup" class="toc-link"><span class="toc-num">11</span> CSV Tables &amp; Live Data Sources</a></li>
+        <li><a href="#sec-debugger" class="toc-link"><span class="toc-num">12</span> Script Debugger &amp; Breakpoints</a></li>
+      </ul>
+
+      <div class="toc-group-title">Interoperability, AI &amp; Cloud</div>
+      <ul class="toc-list">
+        <li><a href="#sec-io" class="toc-link"><span class="toc-num">13</span> Import, Export &amp; Reports</a></li>
+        <li><a href="#sec-ai-cloud" class="toc-link"><span class="toc-num">14</span> AI Assistant, Cloud &amp; Issues</a></li>
+        <li><a href="#sec-shortcuts" class="toc-link"><span class="toc-num">15</span> Keyboard &amp; Mouse Shortcuts</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Documentation Content -->
+    <main class="content" id="manualContent">
+
+      <div class="hero-banner">
+        <h1>
+          <img src="icons/favicon.svg" alt="HiFRAM" width="36" height="36">
+          <span>HiFRAM — Hierarchical Functional Resonance Modeler</span>
+        </h1>
+        <p>
+          Welcome to the official reference guide for <strong>HiFRAM v0.9.1</strong> (live web application: <a href="https://hifram-app.web.app/" target="_blank" rel="noopener">https://hifram-app.web.app/</a>). HiFRAM is a visual modeling, structural analysis, and discrete-cycle co-simulation environment for complex socio-technical systems based on Erik Hollnagel’s <strong>FRAM (Functional Resonance Analysis Method)</strong>, extended with <strong>multi-level hierarchy</strong>, <strong>Agent-Based Modeling (ABM) populations with per-instance isolation &amp; FIFO input queues</strong>, <strong>3-tier ES6 object-oriented scripting (Model → Container → Leaf)</strong>, <strong>hierarchical CSV &amp; live HTTP/WebSocket data sources</strong>, and full bidirectional compatibility with the <strong>FRAM Model Visualiser (<code>.xfmv</code>)</strong> and <strong>FMI (FRAM Model Interpreter) Basic+ V3</strong>.
+        </p>
+        <div class="hero-meta-bar">
+          <span><strong>Author:</strong> Maurizio De Nino</span>
+          <span><strong>Institution:</strong> University of Salerno (UNISA) · Department of Mathematics (DIPMAT)</span>
+          <span><strong>PhD Program:</strong> Modeling and Representation of Complex Systems</span>
+        </div>
+      </div>
+
+      <div id="searchEmptyState" class="search-empty">
+        <h3 style="margin:0 0 6px 0;color:#fff;">No matching sections found</h3>
+        <p style="margin:0;">Try searching for a different keyword such as <code>xfmv</code>, <code>modelLookup</code>, <code>api</code>, <code>profileFn</code>, <code>lookup</code>, <code>population</code>, or <code>breakpoint</code>.</p>
+      </div>
+
+      <!-- 01. OVERVIEW & ARCHITECTURE -->
+      <section class="doc-section" id="sec-overview">
+        <div class="section-eyebrow">Section 01</div>
+        <h2>Overview &amp; Core Architecture</h2>
+        <p>
+          Traditional FRAM models represent all functions on a single flat plane. While effective for medium-sized workflows, flat models quickly become visually dense when analyzing large socio-technical systems or multi-agent simulations. <strong>HiFRAM</strong> bridges classic FRAM and hierarchical Agent-Based Modeling (ABM) without sacrificing 100% compatibility with standard <code>.xfmv</code> files.
+        </p>
+        <div class="card-grid">
+          <div class="info-card">
+            <h4>📐 Canonical FRAM &amp; xFMV Compatibility</h4>
+            <p>Import and export standard <code>.xfmv</code> XML models from the FRAM Model Visualiser. All 6 aspects (<code>I, O, P, R, C, T</code>), layout coordinates, colors, macros, and FMI Basic+ V3 metadata equations are preserved and executed natively.</p>
+          </div>
+          <div class="info-card">
+            <h4>🌳 3-Tier Hierarchy &amp; OOP Inheritance</h4>
+            <p>Decompose any hexagon into nested sub-models across three inheritance tiers: <strong>Global Model Base (<code>__model__</code>) → Container Subsystem → Leaf Function</strong>. Shared attributes, helper methods, CSV tables, and live data sources cascade down automatically.</p>
+          </div>
+          <div class="info-card">
+            <h4>👥 Dynamic Leaf &amp; Container Populations</h4>
+            <p>Turn any leaf function or container subsystem into a population of instances (<code>min / max</code> bounds) that dynamically spawn or terminate during simulation based on port triggers or script conditions, maintaining 1-to-1 bound internal child instances for container agents.</p>
+          </div>
+          <div class="info-card">
+            <h4>⚡ FMI + ES6 Co-Simulation &amp; Live Data</h4>
+            <p>Run step-by-step or continuous discrete-cycle simulations powered by FMI Basic+ V3 firing rules, ES6 <code>HexFunction</code> classes, gutter breakpoints, hierarchical CSV lookup tables (<code>lookup</code> / <code>modelLookup</code>), and live HTTP REST / WebSocket feeds (<code>api(source, path)</code>).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIDEO TUTORIALS & FEATURE SHOWCASE SERIES -->
+      <section class="doc-section" id="sec-videos">
+        <div class="section-eyebrow">Video Tutorials &amp; Feature Showcase</div>
+        <h2>HiFRAM Video Series — What Differentiates HiFRAM from Classic FRAM</h2>
+        <p>
+          Watch the complete narrated English video series showcasing how <strong>HiFRAM</strong> preserves 100% compatibility with classic FRAM (<code>.xfmv</code> and FMI Basic+ V3) while introducing multi-level functional hierarchy, 3-tier object-oriented scripting, dynamic multi-agent populations, live telemetry, and AI-assisted modeling:
+        </p>
+        <div class="card-grid">
+          <div class="info-card">
+            <span class="video-badge">Episode 0 · Overview &amp; FRAM Compatibility</span>
+            <h4>🎬 Classic FRAM (.xfmv) Compatibility &amp; Model Creation</h4>
+            <p>Importing legacy <code>.xfmv</code> models from the FRAM Model Visualiser, running FMI step-by-step and continuous simulations, and building a new model from scratch with inline editing.</p>
+            <div class="video-card-actions">
+              <a href="https://youtu.be/v3PbI6zFCwY" target="_blank" rel="noopener" class="btn-action primary">▶ Watch on YouTube ↗</a>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="video-badge">Part 1 · Hierarchy, Sub-Ports &amp; Tidy Layout</span>
+            <h4>🌳 Multi-Level Hierarchy, Extra Sub-Ports (<code>L1, R1</code>) &amp; 4-Pass Tidy</h4>
+            <p>Overcoming flat FRAM "spaghetti diagrams": encapsulating subsystems into container hexagons, switching between <code>Root / Main / Application</code> views, drilling into sub-models with ghost docks, routing 18 sub-ports (<code>Main, L1, R1</code>), and running the 4-pass <code>Tidy</code> layout optimizer.</p>
+            <div class="video-card-actions">
+              <a href="https://youtu.be/Xl40fpzetzU" target="_blank" rel="noopener" class="btn-action primary" data-yt-slot="video1">▶ Watch on YouTube ↗</a>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="video-badge">Part 2 · Quantitative Engine, Data &amp; Debugger</span>
+            <h4>⚡ 3-Tier OOP Scripting, CSV Lookup Tables, Live APIs &amp; Debugger</h4>
+            <p>Three-level ES6 class inheritance (<code>Model → Container → Leaf</code>), container Shared Variables, spreadsheet CSV tables with automatic <code>lookup()</code> / <code>modelLookup()</code> fallback, live REST/WebSocket telemetry via <code>api(source, path)</code>, and the interactive Script Debugger (<code>🐞</code>) with gutter breakpoints.</p>
+            <div class="video-card-actions">
+              <a href="https://youtu.be/aikzlbiuXGM" target="_blank" rel="noopener" class="btn-action primary" data-yt-slot="video2">▶ Watch on YouTube ↗</a>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="video-badge">Part 3 · Agent Populations, Styling, Reports &amp; AI</span>
+            <h4>👥 Multi-Agent Populations, ModelStyle, Reports &amp; AI Assistant</h4>
+            <p>Dynamic leaf and container agent populations (<code>min / max</code> bounds, dashed vs. solid double borders, concurrent <code>Ship</code> sub-model instances), model-wide &amp; <code>Ctrl+A</code> batch styling, automated HTML/Markdown technical specification reports, and the multi-provider AI Modeling Assistant.</p>
+            <div class="video-card-actions">
+              <a href="https://youtu.be/TuEgep8gXp8" target="_blank" rel="noopener" class="btn-action primary" data-yt-slot="video3">▶ Watch on YouTube ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. QUICK-START WORKFLOW -->
+      <section class="doc-section" id="sec-quickstart">
+        <div class="section-eyebrow">Section 02</div>
+        <h2>Quick-Start Workflow in 4 Steps</h2>
+        <div class="card-grid">
+          <div class="info-card">
+            <h4>1. Start or Import a Model</h4>
+            <ul>
+              <li>Click <strong>File → New Empty Model</strong> for a clean flat FRAM canvas, or <strong>File → New HiFRAM Model</strong> to start with the canonical ABM scaffold (<code>Time</code>, <code>Environment</code>, <code>Constraints</code>, <code>Agents</code>, <code>Objects</code>, <code>emb</code>, <code>Events</code>).</li>
+              <li>Or click <strong>File → Import File (.hifram, .xfmv)...</strong> to open an existing model (or merge it into the current canvas).</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>2. Place &amp; Name Functions</h4>
+            <ul>
+              <li>Click <strong>+ New function</strong> in the toolbar, press <kbd>N</kbd>, or <strong>double-click empty space</strong> on the canvas.</li>
+              <li>Immediately type the function's name inline on the hexagon and press <kbd>Enter</kbd>.</li>
+              <li>Click any function name on the canvas at any time to rename it inline.</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>3. Connect Aspects (Drag &amp; Drop)</h4>
+            <ul>
+              <li>Press and drag from an Output port (<span class="asp-pill asp-O">O</span>) to a target port (<span class="asp-pill asp-I">I</span>, <span class="asp-pill asp-P">P</span>, <span class="asp-pill asp-R">R</span>, <span class="asp-pill asp-C">C</span>, <span class="asp-pill asp-T">T</span>) on another hexagon.</li>
+              <li>Release the mouse button and type the <strong>coupling label</strong> directly into the inline popup box.</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>4. Simulate, Debug &amp; Export</h4>
+            <ul>
+              <li>Click <strong>↻ Reset &amp; Initialise</strong> in the bottom Playbar, then click <strong>Step</strong> (single cycle) or <strong>▶ Play</strong> (continuous execution).</li>
+              <li>Click the playbar status message to inspect the <strong>FMI Simulation Log</strong>, or press <kbd>D</kbd> / click <strong>🐞</strong> to open the <strong>Script Debugger</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. WORKSPACE & INTERFACE -->
+      <section class="doc-section" id="sec-workspace">
+        <div class="section-eyebrow">Section 03</div>
+        <h2>Workspace &amp; Interface Layout</h2>
+        <p>The HiFRAM interface is organized into five coordinated areas:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Interface Area</th>
+                <th>Location</th>
+                <th>Key Controls &amp; Capabilities</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Header &amp; Toolbar</strong></td>
+                <td>Top bar</td>
+                <td>
+                  <strong>Model Name &amp; Status Dot</strong> (green = saved/clean; pulsing amber = unsaved edits).<br>
+                  <strong>File Menu</strong> (New, Import, Recent Files, Export, Cloud Save/Open), <strong>+ New function</strong>, <strong>Undo / Redo</strong>, <strong>Expand Layer Buttons</strong> (<code>Root</code>, <code>Main</code>, <code>Application</code>), and right-side utilities: <strong>Help</strong> (<kbd>?</kbd> / <kbd>F1</kbd>), <strong>AI Chat</strong>, <strong>Report Issue</strong>, and <strong>User Account</strong>.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Model Hierarchy Panel</strong></td>
+                <td>Left collapsible rail</td>
+                <td>
+                  Displays the full tree of containers and leaf functions. Supports instant search (<code>Search hierarchy…</code>), <strong>⊞ Expand all / Collapse all</strong>, click-to-select, <kbd>Ctrl</kbd>+Click multi-select, <kbd>Shift</kbd>+Click range-select, double-click to drill in, and drag-and-drop reparenting.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Interactive SVG Canvas</strong></td>
+                <td>Center workspace</td>
+                <td>
+                  Infinite zoomable/pannable modeling board with top-left <strong>Hierarchy Breadcrumbs</strong>, a top-right floating <strong>Navigation Widget</strong> (<code>Zoom Out -</code>, <code>100% Reset</code>, <code>Zoom In +</code>, context-aware <code>Fit to Screen (F)</code>, and 4-pass <code>Tidy / Arrange Selected Functions (or Entire Model)</code>), and a real-time <strong>Progress Overlay</strong> during multi-pass layout optimization and model loading.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Context-Sensitive Inspector</strong></td>
+                <td>Right collapsible rail</td>
+                <td>
+                  Adapts automatically to your selection:
+                  <ul style="margin:4px 0 0 16px;padding:0;">
+                    <li><strong>Nothing selected (Model Inspector — 3 Tabs):</strong>
+                      <br>• <code>Overview</code> tab: Model Name &amp; Description, <strong>6-Box Metrics Grid</strong> (<code>Functions</code>, <code>Couplings</code> &amp; Scripts, <code>Global Vars</code>, <code>Populations</code> with leaf/container breakdown, <code>CSV</code> tables, and <code>Source Data</code> with node/global breakdown), live <strong>Diagnostic Audit</strong> (click any item to auto-expand ancestors and zoom to the node, port, or coupling), and FRAM Aspect Reference.
+                      <br>• <code>Behavior &amp; Data</code> tab: Global <strong><code>HexFunction</code> Extension (<code>__model__</code>)</strong> script, <strong>Global Data (CSV)</strong> table, model-wide <strong>Source Data</strong> (HTTP/WebSocket APIs), and live <strong>Global Variables</strong> table (with draggable column dividers).
+                      <br>• <code>Style</code> tab: Model-wide <strong>Canvas &amp; Grid</strong> colours (with Eyedropper &amp; swatches), base <strong>Hexagon</strong> dimensions (<code>px</code>), border thickness (<code>px</code>), internal/external font sizes (<code>px</code>), and base <strong>Connections &amp; Arrows</strong> thickness and text size (<code>px</code>).</li>
+                    <li><strong>Single Function selected (Name, Description &amp; 4 Tabs):</strong> <code>Name</code> and <code>Description</code> are always visible at the top across all 4 tabs: <code>Aspects</code> (6 aspect ports &amp; clickable port warnings), <code>Behavior &amp; Data</code> (for Leaves: <code>profileFn</code> schedule with <kbd>↑</kbd>/<kbd>↓</kbd> stepping &amp; format validation, ES6 Script, Attached CSV, Source Data; for Containers: <code>HexFunction Extension</code>, <code>Shared Data (CSV)</code>, <code>Source Data</code>, and live/preview <strong>Shared Variables</strong> table), <code>Population</code> (with interactive instance pin chips <code>Last, #1, #2...</code>), and <code>Style</code> (border colour, relative <code>×</code> scale multipliers for dimensions, borders, fonts &amp; couplings, and Function Image).</li>
+                    <li><strong>Port selected:</strong> Port type badge, <code>Enable for Check</code> toggle (unchecked ports render dashed on the canvas), and Incoming/Outgoing couplings list.</li>
+                    <li><strong>Coupling(s) selected (Single or Multi-Edge):</strong> Label editor, custom colour picker/eyedropper, per-coupling <code>Connections / Arrows / Text Scale (×)</code> multipliers, clickable validation alert, and delete button (<kbd>Ctrl</kbd>+Click to multi-select couplings; <kbd>Shift</kbd>+Click to select all couplings with the same label).</li>
+                    <li><strong>Multiple Functions selected (<code>Multiple Selection</code>):</strong> Full batch editing across all selected hexagons — border colour &amp; eyedropper, all style scale multipliers (<code>×</code>), batch <strong>Function Image</strong> &amp; opacity, batch <strong>Population</strong> settings, batch <strong>Source Data</strong>, and batch delete.</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Simulation Playbar &amp; Statusbar</strong></td>
+                <td>Bottom bar</td>
+                <td>
+                  Controls FMI simulation execution (<code>Init</code>, <code>Step</code>, <code>Play/Pause</code>, <code>Stop</code>, <code>🐞 Debug</code>, <code>Variables</code> monitor, <code>Cycles</code> mode, <code>Speed</code> slider, and clickable status bar to open the <strong>FMI Simulation Log</strong>).
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 04. FUNCTIONS & 6 FRAM ASPECTS -->
+      <section class="doc-section" id="sec-aspects">
+        <div class="section-eyebrow">Section 04</div>
+        <h2>FRAM Functions &amp; The 6 Aspects</h2>
+        <p>
+          In FRAM, every activity, process, or agent behavior is represented as a <strong>hexagon</strong> with <strong>six aspect ports</strong> positioned at its six geometric vertices:
+        </p>
+
+        <div class="diagram-box">
+          <svg width="310" height="220" viewBox="-155 -110 310 220" aria-label="HiFRAM Hexagon 6 Aspects Diagram">
+            <polygon points="75,0 37.5,65 -37.5,65 -75,0 -37.5,-65 37.5,-65" fill="rgba(245,166,35,0.10)" stroke="#f5a623" stroke-width="2.5"/>
+            <text x="0" y="-4" text-anchor="middle" fill="#ffffff" font-family="IBM Plex Sans" font-size="13" font-weight="600">FRAM Function</text>
+            <text x="0" y="14" text-anchor="middle" fill="#94a3b8" font-family="IBM Plex Mono" font-size="10">6 Vertex Ports</text>
+            <!-- I (180 deg) -->
+            <circle cx="-75" cy="0" r="12" fill="#2563eb" stroke="#fff" stroke-width="1.5"/>
+            <text x="-75" y="4" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono" font-size="11" font-weight="700">I</text>
+            <text x="-96" y="4" text-anchor="end" fill="#93c5fd" font-family="IBM Plex Sans" font-size="11" font-weight="600">Input</text>
+            <!-- O (0 deg) -->
+            <circle cx="75" cy="0" r="12" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+            <text x="75" y="4" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono" font-size="11" font-weight="700">O</text>
+            <text x="96" y="4" text-anchor="start" fill="#fca5a5" font-family="IBM Plex Sans" font-size="11" font-weight="600">Output</text>
+            <!-- C (-120 deg top-left) -->
+            <circle cx="-37.5" cy="-65" r="12" fill="#16a34a" stroke="#fff" stroke-width="1.5"/>
+            <text x="-37.5" y="-61" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono" font-size="11" font-weight="700">C</text>
+            <text x="-54" y="-78" text-anchor="end" fill="#86efac" font-family="IBM Plex Sans" font-size="11" font-weight="600">Control</text>
+            <!-- T (-60 deg top-right) -->
+            <circle cx="37.5" cy="-65" r="12" fill="#d97706" stroke="#fff" stroke-width="1.5"/>
+            <text x="37.5" y="-61" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono" font-size="11" font-weight="700">T</text>
+            <text x="54" y="-78" text-anchor="start" fill="#fcd34d" font-family="IBM Plex Sans" font-size="11" font-weight="600">Time</text>
+            <!-- P (120 deg bottom-left) -->
+            <circle cx="-37.5" cy="65" r="12" fill="#0891b2" stroke="#fff" stroke-width="1.5"/>
+            <text x="-37.5" y="69" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono" font-size="11" font-weight="700">P</text>
+            <text x="-54" y="88" text-anchor="end" fill="#67e8f9" font-family="IBM Plex Sans" font-size="11" font-weight="600">Precondition</text>
+            <!-- R (60 deg bottom-right) -->
+            <circle cx="37.5" cy="65" r="12" fill="#7c3aed" stroke="#fff" stroke-width="1.5"/>
+            <text x="37.5" y="69" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono" font-size="11" font-weight="700">R</text>
+            <text x="54" y="88" text-anchor="start" fill="#c4b5fd" font-family="IBM Plex Sans" font-size="11" font-weight="600">Resource</text>
+          </svg>
+
+          <div style="flex:1;min-width:280px;max-width:560px;">
+            <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--text-secondary);">
+              <li><span class="asp-pill asp-I">I</span> <strong>Input (Left, 180°):</strong> What starts, triggers, or is transformed/processed by the function.</li>
+              <li><span class="asp-pill asp-O">O</span> <strong>Output (Right, 0°):</strong> The result of the function (signal, state change, artifact, or data payload) sent to downstream functions.</li>
+              <li><span class="asp-pill asp-P">P</span> <strong>Precondition (Bottom-Left, 240°):</strong> System conditions or states that must be verified as true before the function can execute.</li>
+              <li><span class="asp-pill asp-R">R</span> <strong>Resource (Bottom-Right, 300°):</strong> Physical assets, energy, personnel, tools, or capacity consumed or needed during execution.</li>
+              <li><span class="asp-pill asp-C">C</span> <strong>Control (Top-Left, 120°):</strong> Guidelines, plans, rules, thresholds, or feedback signals that supervise or regulate execution.</li>
+              <li><span class="asp-pill asp-T">T</span> <strong>Time (Top-Right, 60°):</strong> Temporal constraints, schedules, deadlines, or clock triggers affecting when/how the function runs.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Model Style (<code>px</code>), Per-Node/Edge Scale Multipliers (<code>×</code>) &amp; Function Images</h3>
+        <ul>
+          <li><strong>Model-Wide Style Base (<code>Model Inspector → Style</code>):</strong> When no node is selected, open the <strong>Style</strong> tab to customize the entire model’s <strong>Canvas Background &amp; Grid colours</strong> (with Eyedropper and swatches), base <strong>Hexagon Dimensions</strong> (default <code>76.8 px × 76.8 px</code>), <strong>Border thickness</strong> (<code>2.8 px</code>), <strong>Internal Name / Description font sizes</strong> (<code>9.5 px / 7.5 px</code>), <strong>External labels &amp; badges size</strong> (<code>11 px</code>), and base <strong>Connections / Arrows thickness</strong> (<code>2.6 px</code>) and <strong>Connection text size</strong> (<code>13 px</code>).</li>
+          <li><strong>Per-Hexagon &amp; Multi-Selection Scale Multipliers (<code>×</code>):</strong> Select one or multiple hexagons and open <strong>Inspector → Style</strong> (or <strong>Multiple Selection</strong>) to scale width/height (<code>0.25×–10000×</code>), border thickness, internal/external fonts, and attached coupling thickness/text relative to the Model Style base, or drag corner resize handles on the canvas (hold <kbd>Ctrl</kbd> for uniform X/Y scaling). Each section includes a quick <code>1.0×</code> reset button plus <strong>↺ Reset All Style Scales to Default (1.0×)</strong>.</li>
+          <li><strong>Border Color &amp; Eyedropper:</strong> Choose a custom color, sample any color from the canvas with the interactive <strong>Eyedropper</strong> tool, pick from preset swatches, or click <strong>Auto</strong> (supported for single hexagons, multi-selection, and couplings).</li>
+          <li><strong>Function Image (Single &amp; Batch):</strong> Attach a visual icon or photo (<code>JPG, PNG, BMP</code>) inside one or all selected hexagons via <strong>Style → Function Image</strong>, with a soft circular feathered mask and adjustable <strong>Transparency / Opacity (5%–100%)</strong>.</li>
+        </ul>
+      </section>
+
+      <!-- 05. COUPLINGS & SUB-PORTS -->
+      <section class="doc-section" id="sec-couplings">
+        <div class="section-eyebrow">Section 05</div>
+        <h2>Couplings, Extra Sub-Ports, Multi-Edge Selection &amp; Auto-Arrange (Tidy)</h2>
+        <div class="card-grid">
+          <div class="info-card">
+            <h4>🔄 Drag-to-Connect &amp; Extra Sub-Ports (<code>L1, R1</code>)</h4>
+            <p>Hold the left mouse button on any source port (typically <span class="asp-pill asp-O">O</span>) and drag toward a destination port on another hexagon. When a vertex port already has a connection, drag from (or click) its <code>+</code> badge to create lateral sub-ports (<code>I_L1, I_R1, O_L1...</code>) so multiple couplings never overlap.</p>
+          </div>
+          <div class="info-card">
+            <h4>✏️ Inline Edit, Multi-Signal &amp; Batch Rename</h4>
+            <p>Click any coupling label on the canvas to rename it inline (comma-separate multiple signals on one arrow, e.g. <code>Incident Alert, Telemetry</code>). If other couplings share the same label, HiFRAM prompts whether to <strong>Update All Matching Couplings</strong> or <strong>Only This Coupling</strong>.</p>
+          </div>
+          <div class="info-card">
+            <h4>🔗 Multi-Coupling Selection &amp; Edge Scaling (<code>×</code>)</h4>
+            <p>Hold <kbd>Ctrl</kbd> + <strong>Click</strong> on couplings to add/remove them from a multi-coupling selection, or hold <kbd>Shift</kbd> + <strong>Click</strong> on a coupling to select <strong>all couplings sharing the same label</strong>. In the <strong>Coupling / Multiple Couplings Inspector</strong>, customize colour, <code>Connections Scale (×)</code>, <code>Arrows Scale (×)</code>, and <code>Connection text size scale (×)</code>.</p>
+          </div>
+          <div class="info-card">
+            <h4>✨ 4-Pass Tidy / Auto-Arrange Layout Optimizer</h4>
+            <p>Click the <strong>Tidy</strong> button in the top-right canvas widget to run the 4-pass FRAM layout optimizer (topological aspect layering, crossing minimization &amp; Bézier corridor routing around intermediate hexagons, spring refinement, and container sizing). If hexagons are selected, Tidy rearranges <strong>only the selected functions</strong> (and their internal sub-models); if nothing is selected, it optimizes the <strong>entire model</strong> bottom-up with a live progress bar.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. MULTI-LEVEL HIERARCHY & 3-TIER OOP INHERITANCE -->
+      <section class="doc-section" id="sec-hierarchy">
+        <div class="section-eyebrow">Section 06</div>
+        <h2>Multi-Level Hierarchy &amp; 3-Tier OOP Inheritance</h2>
+        <p>
+          HiFRAM supports arbitrary nesting depth and a complete <strong>Three-Tier Object-Oriented &amp; Data Inheritance Architecture (<code>Global Model → Container → Leaf</code>)</strong>. Any hexagon with child functions inside it acts as a <strong>Container (Subsystem)</strong>, while hexagons with no children are <strong>Leaf Functions</strong> (the operational units that fire during simulation).
+        </p>
+        <div class="card-grid">
+          <div class="info-card">
+            <h4>🔍 Create Child vs. Drill-In &amp; Breadcrumb Navigation</h4>
+            <p><strong>Double-click</strong> any hexagon on the canvas to create a new child function directly inside it (automatically expanding the parent container inline while preserving its compact dimensions). Hold <kbd>Ctrl</kbd> + <strong>Double-Click</strong> on any container hexagon (or double-click it in the left <em>Model Hierarchy</em> tree, or click <strong>Open sub-model →</strong>) to enter its dedicated sub-model view. Use the top-left <strong>Breadcrumbs</strong> bar to jump back to any ancestor level.</p>
+          </div>
+          <div class="info-card">
+            <h4>🗺️ Inline Exploded Layer Views &amp; ABM Scaffold</h4>
+            <p>Use the toolbar <strong>Expand:</strong> buttons (<code>Root</code>, <code>Main</code>, <code>Application</code>) or right-click a container to expand/explode its internal sub-model inline. <strong>File → New HiFRAM Model</strong> initializes the 7 canonical ABM root containers (<code>Time</code>, <code>Environment</code>, <code>Constraints</code>, <code>Agents</code>, <code>Objects</code>, <code>emb</code>, <code>Events</code>).</p>
+          </div>
+          <div class="info-card">
+            <h4>🔀 Automatic Cross-Boundary Routing</h4>
+            <p>Move any function into or out of a container using <strong>Model Hierarchy drag-and-drop</strong> or <kbd>Ctrl</kbd> + <strong>Drag Node</strong> on the canvas. HiFRAM automatically creates, splits, or merges vertex-to-vertex port relays across container boundaries (<code>Parent [X] → Child [X]</code> for <code>I, P, R, C, T</code> and <code>Child [O] → Parent [O]</code>).</p>
+          </div>
+          <div class="info-card">
+            <h4>🧬 3-Tier OOP, Shared Variables &amp; Data Inheritance</h4>
+            <p>
+              <strong>1. Global Model Base (<code>__model__</code>):</strong> Extend <code>HexFunction</code> at the model level to define singleton shared variables and custom helper methods inherited by <em>every</em> hexagon.<br>
+              <strong>2. Container Subsystems:</strong> In a container’s <code>Behavior &amp; Data</code> tab, configure its <strong>HexFunction Extension</strong> (shared attributes &amp; custom methods inherited by all child hexagons without prefix), <strong>Shared Data (CSV)</strong>, <strong>Source Data</strong>, and inspect/edit its live <strong>Shared Variables</strong> table.<br>
+              <strong>3. Cascading Lookups:</strong> Both <code>lookup(row, col)</code> and <code>api(source, path)</code> cascade automatically from <code>Leaf → Container → Model</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. POPULATIONS & MULTI-AGENT -->
+      <section class="doc-section" id="sec-populations">
+        <div class="section-eyebrow">Section 07</div>
+        <h2>Populations &amp; Multi-Agent Dynamics</h2>
+        <p>
+          Open the <strong>Population</strong> tab in the Inspector and check <strong>Represents a population of instances</strong> to model multiple concurrent instances of a leaf function or an entire container agent subsystem:
+        </p>
+        <ul>
+          <li><strong>Instance Count (<code>min / max</code>):</strong> Set the initial/minimum number of instances and an optional maximum cap (leave blank for unbounded <code>∞</code>). When <code>min = 0</code>, the hexagon border is rendered <strong>dashed</strong> on the canvas to indicate that zero instances may be active initially.</li>
+          <li><strong>Container Populations &amp; Per-Instance Isolation (<code>_connState</code>):</strong> When a <strong>Container</strong> function has <code>isPopulation = true</code>, each active container instance (e.g. <code>Ship_1</code>, <code>Ship_2</code>) automatically spawns and maintains 1-to-1 bound instances of its internal non-population child functions (<code>this.parent</code>), along with its own <strong>isolated internal connection state (<code>_connState</code>)</strong>, active ports, highlights, and FIFO token queues so concurrent container agents execute in parallel without cross-agent interference.</li>
+          <li><strong>Interactive Canvas &amp; Inspector Instance Switcher (<code>◀</code> / <code>▶</code> / <code>Last</code>):</strong> During live simulation, when a population has multiple active instances, its canvas badge displays the currently inspected instance (e.g. <code>pop [ last #2/4 · max: ∞ ]</code>) alongside interactive <strong><code>◀</code> / <code>▶</code></strong> navigation buttons and a <strong><code>Last</code></strong> toggle button. Click <code>◀</code> or <code>▶</code> (or click an instance chip <code>#1, #2...</code> in the Inspector) to pin and inspect a specific agent instance's internal highlights, active couplings, and Shared Variables; click <code>Last</code> to automatically follow the most recently spawned instance.</li>
+          <li><strong>Instance Creation Trigger (<code>spawnTrigger</code>) &amp; <code>SpawnPayload</code> / <code>SpawnPayloads</code>:</strong> Automatically spawns a new active instance (up to <code>max</code>) when an incoming signal arrives on <code>ANY</code> port, a specific port/signal (<code>C, P, I, R, T</code> or <code>SIG:I:SignalName</code>), or <code>NONE</code> (spawned only via script). Upstream functions can set <code>this.SpawnPayload = { ... }</code> (or <code>this.SpawnPayloads = [ {...}, {...} ]</code> to spawn multiple instances in one cycle) before emitting the trigger signal to pass custom initialization properties directly into the new instance's <code>onCreate(data, env)</code> lifecycle method without calling <code>spawnInstance()</code>.</li>
+          <li><strong>Instance Destruction Trigger (<code>destroyTrigger</code>):</strong> Destroys an active instance when a selected port/signal activates, or when the instance’s script returns <code>{ terminate: true }</code>.</li>
+          <li><strong>Live Runtime Instance Controls:</strong> During simulation, the Population tab displays the live badge count and clickable chips of active instances along with manual <strong>＋ (Spawn)</strong> and <strong>－ (Destroy)</strong> buttons.</li>
+        </ul>
+      </section>
+
+      <!-- 08. STRUCTURAL VALIDATION RULES -->
+      <section class="doc-section" id="sec-validation">
+        <div class="section-eyebrow">Section 08</div>
+        <h2>Live Structural Validation Rules &amp; Click-to-Zoom</h2>
+        <p>
+          When no node is selected, the Inspector displays the <strong>Model Diagnostic Audit</strong> (and checks rules automatically before simulation initialization). Clicking any diagnostic item in the audit list—or clicking a duplicate-name banner, unconnected-port warning (<code>⚠ Unconnected</code>), or coupling validation error—automatically expands any enclosing parent containers, selects the affected function, port, or coupling, and smoothly zooms the canvas directly to it:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rule Code</th>
+                <th>Validation Rule</th>
+                <th>How to Resolve</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>DUPLICATE_NAME</code></td>
+                <td>Two leaf functions cannot share the same name (case-insensitive).</td>
+                <td>Give each leaf hexagon a unique descriptive name.</td>
+              </tr>
+              <tr>
+                <td><code>UNNAMED_COUPLING</code></td>
+                <td>Every coupling must have a non-empty label.</td>
+                <td>Click the coupling and enter a signal/aspect label.</td>
+              </tr>
+              <tr>
+                <td><code>MISSING_INPUT</code></td>
+                <td>Any leaf function receiving couplings on <span class="asp-pill asp-P">P</span>, <span class="asp-pill asp-R">R</span>, <span class="asp-pill asp-C">C</span>, or <span class="asp-pill asp-T">T</span> must also have at least one incoming coupling on <span class="asp-pill asp-I">I</span> (container/parent hexagons and population destroy triggers are exempt).</td>
+                <td>Connect an upstream Output to the function's <span class="asp-pill asp-I">I</span> (Input) port.</td>
+              </tr>
+              <tr>
+                <td><code>UNUSED_COUPLING</code></td>
+                <td>Every coupling label must reach at least one leaf port (<code>I, P, R, C, T</code>) along its propagation path.</td>
+                <td>Route dangling container port couplings to an internal child leaf function.</td>
+              </tr>
+              <tr>
+                <td><code>UNMATCHED_NONLEAF_OUT</code></td>
+                <td>Every signal label leaving the external side of a container port must match an incoming signal label on the internal side of that same port.</td>
+                <td>Ensure internal child couplings use the exact same signal name as the outer container coupling.</td>
+              </tr>
+              <tr>
+                <td><code>UNCONNECTED_EXTRA_PORT</code> / <code>MAIN_PORT</code></td>
+                <td>Extra sub-ports (<code>L1, R1</code>) cannot be left unconnected, and the main vertex port must be connected before using extra sub-ports.</td>
+                <td>Delete unused sub-ports (<kbd>Delete</kbd>) or move the connection to the main vertex port.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 09. FMI SIMULATION ENGINE -->
+      <section class="doc-section" id="sec-simulation">
+        <div class="section-eyebrow">Section 09</div>
+        <h2>FMI Simulation Engine &amp; Firing Rules</h2>
+        <p>
+          HiFRAM implements a deterministic discrete-cycle interpreter compliant with the <strong>FRAM Model Interpreter (FMI Basic+ V3)</strong>. Every leaf function is automatically classified by its topological couplings:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Leaf Class</th>
+                <th>Topological Definition</th>
+                <th>Cycle Firing Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>BG_ENTRY</code><br><small style="color:var(--text-muted)">Entry Function</small></td>
+                <td>Only outgoing <span class="asp-pill asp-O">O</span> couplings that reach at least one downstream <span class="asp-pill asp-I">I</span> port.</td>
+                <td>
+                  Controlled by <strong>Execution Schedule (<code>profileFn</code>)</strong> in the <em>Behavior &amp; Data</em> tab:
+                  <ul style="margin:4px 0 0 16px;padding:0;">
+                    <li><code>0</code> (Default — <strong>One-shot</strong>): Fires once at <code>Cycle 0</code>.</li>
+                    <li><code>0 &lt; P &lt; 1</code> (<strong>Stochastic</strong>): Fires at each cycle with probability <code>P</code>.</li>
+                    <li><code>N &ge; 1</code> (<strong>Periodic</strong>): Fires every <code>N</code> cycles (<code>0, N, 2N, ...</code>).</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td><code>BG</code><br><small style="color:var(--text-muted)">Background Function</small></td>
+                <td>Only outgoing <span class="asp-pill asp-O">O</span> couplings reaching <strong>only</strong> <span class="asp-pill asp-P">P</span>, <span class="asp-pill asp-R">R</span>, <span class="asp-pill asp-C">C</span>, or <span class="asp-pill asp-T">T</span> ports (never <span class="asp-pill asp-I">I</span>).</td>
+                <td>When <code>profileFn = 0</code>, fires <strong>every cycle</strong> so preconditions, resources, controls, or time signals remain continuously available.</td>
+              </tr>
+              <tr>
+                <td><code>FG</code><br><small style="color:var(--text-muted)">Foreground Function</small></td>
+                <td>Has both incoming (<code>I, P, R, C, T</code>) and outgoing (<code>O</code>) couplings.</td>
+                <td>Fires at cycle <code>t</code> when <strong>all incoming aspect ports that have connections and are enabled for check</strong> were activated at cycle <code>t - 1</code>.</td>
+              </tr>
+              <tr>
+                <td><code>BG_EXIT</code><br><small style="color:var(--text-muted)">Exit Function</small></td>
+                <td>Has incoming couplings and <strong>no outgoing</strong> <span class="asp-pill asp-O">O</span> couplings.</td>
+                <td>Fires when incoming conditions are satisfied (highlighted with a <strong>red glow halo</strong>) and automatically completes the simulation when Playbar is in <code>Exit</code> mode.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout tip">
+          <strong>Port Inspector — "Enable for Check" Toggle:</strong> Click any <span class="asp-pill asp-P">P</span>, <span class="asp-pill asp-R">R</span>, <span class="asp-pill asp-C">C</span>, or <span class="asp-pill asp-T">T</span> port circle on a hexagon to open the <strong>Port Inspector</strong>. Unchecking <strong>Enable for Check</strong> draws that port circle with a <strong>dashed border</strong> on the canvas and makes it non-blocking: the function can fire via its <span class="asp-pill asp-I">I</span> port even if that auxiliary aspect has not fired yet.
+        </div>
+
+        <h3>Playbar Controls, FIFO Token Queues, Live Variables &amp; FMI Log</h3>
+        <ul>
+          <li><strong>↻ Reset &amp; Initialise:</strong> Validates the model, resets <code>Cycle = 0</code>, initializes the singleton Model <code>HexFunction</code> instance (<code>sim.modelInstance</code>), instantiates populations, and runs <code>onCreate(data, env)</code> initialization on all functions.</li>
+          <li><strong>Step / ▶ Play / ⏹ Stop:</strong> Advance one cycle at a time, run continuously at the chosen <strong>Speed</strong> (<code>0.0s–2.0s</code>), or stop and clear active halos.</li>
+          <li><strong>Cycles Input:</strong> Leave empty (<code>Exit</code>) to run until an Exit function fires, enter <code>0</code> for infinite continuous execution, or enter a positive integer <code>N</code> to run exactly <code>N</code> cycles.</li>
+          <li><strong>FIFO Input Token Queues (<code>componentQueues</code>):</strong> Incoming couplings automatically maintain a first-in, first-out (FIFO) queue of tokens keyed by population/source identity. When multiple agent instances emit signals to the same downstream port simultaneously, tokens are queued in arrival order and consumed one by one without overwriting each other (use <code>inputs.getSourceInstance(portOrSignal)</code> to read the FIFO head token, <code>inputs.getSourceInstances(portOrSignal)</code> to inspect and batch-consume the full queue, or return <code>{ broadcast: true }</code> to broadcast an output to all active population instances).</li>
+          <li><strong>Variables Monitor, Hexagon Grouping &amp; Population Instance Modes:</strong> Click <strong>Variables</strong> in the playbar to pin a floating live table watching any property across any hexagon, population, or the global <strong>Model (Global)</strong> base (or choose <code>★ All variables</code> to watch every variable of a hexagon at once). Click <strong><code>⊞ Group by hexagon</code></strong> in the panel header to group watched variables into collapsible per-hexagon sections with group-level reordering and bulk removal. For populations (and child functions inside container populations), the instance selector supports:
+            <ul style="margin:4px 0 0 16px;padding:0;">
+              <li><strong>Specific Instance (<code>Instance 1, 2…</code>):</strong> Monitors a single fixed instance index.</li>
+              <li><strong><code>All instances</code>:</strong> Dynamically displays all currently active instances—whenever a new instance is created its variable row appears immediately in the panel, and whenever an instance is destroyed its row disappears automatically.</li>
+              <li><strong><code>Last instance</code>:</strong> Displays a single row whose value always follows the last active instance.</li>
+            </ul>
+            Drag rows (or click <code>▲</code> / <code>▼</code>, with <kbd>Shift</kbd>+Click to jump to top/bottom) to reorder watched variables, and drag column dividers in any variable table to resize columns (double-click divider to reset).</li>
+          <li><strong>FMI Simulation Log:</strong> Click the right-hand status text in the playbar (e.g. <code>Cycle 11: exit reached — done</code>) to open the cycle-by-cycle execution trace, and click <strong>Export</strong> to download the log file.</li>
+        </ul>
+      </section>
+
+      <!-- 10. ES6 SCRIPTING & RUNTIME API -->
+      <section class="doc-section" id="sec-scripting">
+        <div class="section-eyebrow">Section 10</div>
+        <h2>ES6 Behavioral Scripting, Hexagon Lifecycle &amp; Runtime API</h2>
+        <p>
+          Every leaf function, container subsystem, and the global Model itself (<code>__model__</code>) can be programmed with an ES6 JavaScript class extending <code>HexFunction</code> (or imported automatically from FMI Basic+ V3 metadata equations in <code>.xfmv</code> files). Bare attribute assignments inside lifecycle hooks and custom methods (e.g. <code>Tp = 0.35</code> without <code>this.</code>) are automatically normalized to instance properties (<code>this.Tp</code>) by the HiFRAM compiler.
+        </p>
+
+        <h3>Hexagon Instance Lifecycle (<code>onCreate</code> → <code>onStart</code> → <code>onUpdate</code> → <code>onDestroy</code>)</h3>
+        <p>
+          Every <code>HexFunction</code> instance in HiFRAM follows a deterministic four-stage lifecycle from creation to termination. You only need to implement the hooks relevant to your hexagon’s role:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Lifecycle Hook &amp; Signature</th>
+                <th>Applies To</th>
+                <th>When It Executes</th>
+                <th>Purpose &amp; Runtime Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>onCreate(data, env)</code></td>
+                <td>Global Model (<code>__model__</code>), Containers &amp; Leaf Functions</td>
+                <td><strong>Once at instance creation:</strong><br>• At simulation initialization (<code>↻ Reset &amp; Initialise</code>, <code>Cycle = 0</code>) for the Global Model, Containers, singleton Leaves, and initial Population instances (<code>min</code>).<br>• Immediately during a cycle whenever a new Population instance (or Container Population branch and its 1-to-1 bound child instances) is dynamically spawned.</td>
+                <td>Initializes instance attributes, container-shared variables, or global model variables. Does <strong>not</strong> require calling <code>super(...)</code>. Any initialization object passed via <code>this.SpawnPayload</code>, <code>this.SpawnPayloads</code>, or <code>spawnInstance(target, initData)</code> arrives in the <code>data</code> parameter (alongside <code>data.nodeId</code>, <code>data.spawnCycle</code>, and <code>data.parentInstance</code>).</td>
+              </tr>
+              <tr>
+                <td><code>onStart(inputs, env)</code></td>
+                <td>Leaf Functions (Singletons &amp; Populations)</td>
+                <td><strong>Once on first activation:</strong><br>Invoked right before the very first <code>onUpdate(inputs, env)</code> execution of that specific instance.</td>
+                <td>Performs lazy or first-firing initialization that depends on the first incoming signal, active ports, payload variables, or <code>getSourceInstance()</code> (for example, latching the cycle index when the instance first becomes active or reading initial upstream parameters). If an instance is created at <code>Cycle 0</code> but first receives its required inputs at <code>Cycle 4</code>, <code>onStart</code> runs at <code>Cycle 4</code> immediately prior to the first <code>onUpdate</code>.</td>
+              </tr>
+              <tr>
+                <td><code>onUpdate(inputs, env)</code></td>
+                <td>Leaf Functions (Singletons &amp; Populations)</td>
+                <td><strong>Every active cycle:</strong><br>Invoked on every simulation cycle in which the leaf hexagon activates according to its FMI topological class (<code>BG_ENTRY</code>, <code>BG</code>, <code>FG</code>, <code>BG_EXIT</code>) and <code>profileFn</code> schedule (including the first activation cycle, right after <code>onStart</code>).</td>
+                <td>Executes the function's core cyclic logic: reads incoming aspect values/payloads via <code>inputs</code>, mutates local, container-shared (<code>this.parent</code>), or model-wide (<code>this.model</code>) attributes, and returns the output control object (e.g. <code>return { O: 1, ... }</code>, selective sub-ports/signals, payload variables, <code>broadcast: true</code>, or <code>terminate: true</code>). If omitted or returning <code>{}</code>, all outgoing couplings on <span class="asp-pill asp-O">O</span> activate by default.</td>
+              </tr>
+              <tr>
+                <td><code>onDestroy(env, reason)</code></td>
+                <td>Leaf &amp; Container Population Instances (and bound children)</td>
+                <td><strong>Once right before destruction:</strong><br>Invoked immediately before an active population instance is removed and marked <code>this.status = "TERMINATED"</code> (via <code>return { terminate: true }</code> in <code>onUpdate</code>, <code>this.destroy()</code> / <code>destroyInstance()</code>, an <strong>Instance Destruction Trigger</strong> port/signal activation, or the Inspector <code>－</code> button).</td>
+                <td>Releases shared resources, updates parent/global counters, or logs final telemetry. Receives <code>env</code> and a <code>reason</code> string (e.g. <code>'return terminate'</code>, <code>'destroyed'</code>, <code>'parent destroyed'</code>, <code>'terminated'</code>).<br>• <strong>Container Population Order:</strong> When a Container Population instance is destroyed, HiFRAM first invokes <code>onDestroy(env, 'parent destroyed')</code> on all of its 1-to-1 bound child instances <em>while <code>this.parent</code> is still valid and accessible</em>, and then invokes <code>onDestroy(env, reason)</code> on the parent container instance itself.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <pre><code>// 1. Global Model Base Extension (Inspector -> Deselect all -> Behavior & Data -> Open Script & Debugger)
+class ModelBase extends HexFunction {
+  onCreate(data, env) {
+    // Singleton model attributes shared live across ALL hexagons in the model
+    weatherFactor = 1.0;
+    totalCompleted = 0;
+  }
+
+  // Shared helper method inherited by ALL containers and leaves
+  clampLoad(val, lo = 0, hi = 100) {
+    return min(hi, max(lo, val));
+  }
+}
+
+// 2. Leaf Function Script (with full lifecycle: onCreate -> onStart -> onUpdate -> onDestroy)
+class LiftFrontCar extends HexFunction {
+  onCreate(data, env) {
+    this.Tp = data.Tp ?? 0.35;
+    this.Tv = 1.0;
+    this.Tt = 0;
+    this.activations = 0;
+  }
+
+  onStart(inputs, env) {
+    // Executed once right before the first onUpdate() of this instance
+    this.firstActiveCycle = Cycle;
+  }
+
+  onUpdate(inputs, env) {
+    this.activations += 1;
+    const upstreamTime = getPortFunVar('I', 'max', 'Tt');
+    // Directly access Model-level 'weatherFactor' and 'clampLoad()' without prefix
+    this.Tt = clampLoad(upstreamTime + this.Tp * this.Tv * weatherFactor, 0, 60);
+    totalCompleted += 1;
+
+    // Activate Output port O (or use this.Activate = "SigA | SigB" for selective signals)
+    return { O: 1, Tt: this.Tt };
+  }
+
+  onDestroy(env, reason) {
+    // Executed once right before this population instance is destroyed
+    console.log(`${this.id} terminated at cycle ${Cycle} (${reason}) after ${this.activations} runs`);
+  }
+}</code></pre>
+
+        <h3>Complete Runtime Helper Reference</h3>
+        <p>Every helper function, lifecycle hook, instance property, method, and return-contract key exposed by the HiFRAM sandbox is listed below with its full signature, aliases, detailed runtime semantics, and a practical JavaScript example. Most helper methods are available both as bare top-level functions (e.g., <code>getVar(...)</code>, <code>isPortActive(...)</code>, <code>lookup(...)</code>) and as methods on <code>this</code> or <code>inputs</code>.</p>
+
+        <h4>1. Simulation State, Lifecycle Hooks, 3-Tier OOP Hierarchy &amp; Shared Global State</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Function / Symbol &amp; Signature</th>
+                <th>Category</th>
+                <th>Detailed Usage Description</th>
+                <th>Usage Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>onCreate(data, env)</code></td>
+                <td>Lifecycle Hook (Creation)</td>
+                <td>Called once when the instance is created (at <code>↻ Reset &amp; Initialise</code> or when dynamically spawned during simulation). Receives the initialization payload <code>data</code> (from <code>SpawnPayload</code>, <code>SpawnPayloads</code>, or <code>spawnInstance()</code>) and <code>env</code>. Bare variable assignments are automatically bound to <code>this</code>.</td>
+                <td><pre><code>onCreate(data, env) {
+  this.capacity = data.capacity ?? 100;
+  this.processed = 0;
+}</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>onStart(inputs, env)</code></td>
+                <td>Lifecycle Hook (First Activation)</td>
+                <td>Called once per leaf instance immediately before its very first <code>onUpdate(inputs, env)</code> execution. Ideal for one-time initialization that depends on the first incoming signal, active port, or upstream <code>sourceInstance</code>.</td>
+                <td><pre><code>onStart(inputs, env) {
+  this.firstRunCycle = Cycle;
+  this.initialSender = getSourceInstance('I')?.id || 'ENTRY';
+}</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>onUpdate(inputs, env)</code></td>
+                <td>Lifecycle Hook (Cyclic Execution)</td>
+                <td>Called on every simulation cycle in which the leaf hexagon fires. Receives incoming signals/payloads in <code>inputs</code> and returns the outgoing activation and payload object.</td>
+                <td><pre><code>onUpdate(inputs, env) {
+  this.processed += 1;
+  return { O: 1, count: this.processed };
+}</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>onDestroy(env, reason)</code></td>
+                <td>Lifecycle Hook (Termination)</td>
+                <td>Called once right before a population instance (or bound child instance inside a Container Population) is destroyed. For Container Populations, child <code>onDestroy(env, 'parent destroyed')</code> hooks run first while <code>this.parent</code> is still valid, followed by the parent container's <code>onDestroy(env, reason)</code>.</td>
+                <td><pre><code>onDestroy(env, reason) {
+  if (this.parent) {
+    this.parent.completedSteps += this.processed;
+  }
+}</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>Cycle</code><br><code>cycle</code><br><code>env.cycle</code><br><code>env.Cycle</code><br><code>env.time</code></td>
+                <td>Simulation Clock</td>
+                <td>Read-only integer representing the current zero-based simulation cycle index (<code>0, 1, 2, ...</code>). Increments by <code>1</code> at the start of every discrete simulation step across all levels of the hierarchy.</td>
+                <td><pre><code>if (Cycle === 0) {
+  this.startCycle = Cycle;
+}
+this.elapsed = Cycle - this.startCycle;</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>this.id</code><br><code>this.nodeId</code><br><code>this.status</code><br><code>this.spawnCycle</code></td>
+                <td>Instance Identity &amp; Lifecycle</td>
+                <td>Built-in read-only properties on every <code>HexFunction</code> instance:<br>• <code>this.id</code>: Unique runtime instance identifier (e.g. <code>"Vessel_1"</code>, <code>"Vessel_2"</code> for populations, or node ID for singletons).<br>• <code>this.nodeId</code>: Underlying model canvas node ID (e.g. <code>"n4"</code>).<br>• <code>this.status</code>: Lifecycle state (<code>"READY"</code>, <code>"ACTIVE"</code>, or <code>"TERMINATED"</code>).<br>• <code>this.spawnCycle</code>: Simulation cycle index when this instance was created.</td>
+                <td><pre><code>const age = Cycle - this.spawnCycle;
+if (age &gt; 20) {
+  return { terminate: true };
+}
+this.labelTag = `${this.id}@c${Cycle}`;</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>this.model</code><br><code>env.model</code></td>
+                <td>3-Tier OOP (Tier 1: Global Model)</td>
+                <td>Direct reference to the singleton Global Model <code>HexFunction</code> instance (<code>__model__</code>). All attributes and helper methods declared in the Global Model script (<code>class Model extends HexFunction</code>) are also automatically bound to <code>this</code> and available as bare identifiers without any prefix (unless shadowed by an explicit local property).</td>
+                <td><pre><code>// Bare access or explicit this.model access:
+this.model.totalThroughput += 1;
+const factor = weatherSeverity;
+this.delay = clampDelay(this.baseDelay * factor);</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>this.parent</code></td>
+                <td>3-Tier OOP (Tier 2: Parent Container)</td>
+                <td>Reference to the enclosing parent Container <code>HexFunction</code> instance (or <code>null</code> for root-level functions). Inside a Container Population, <code>this.parent</code> always points to the specific parent container instance (<code>#1..#N</code>) to which this child instance is bound 1-to-1. Shared container attributes and methods are also accessible directly on <code>this</code> or as bare identifiers.</td>
+                <td><pre><code>if (this.parent) {
+  this.parent.bayLoad += this.packetWeight;
+  this.berthId = this.parent.id;
+}</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>globals.&lt;varName&gt;</code><br><code>env.globals.&lt;varName&gt;</code></td>
+                <td>FMI Global Dictionary</td>
+                <td>Read/write dictionary storing model-wide FMI global variables (<code>Global_*</code>). Mutations to <code>globals.varName</code> are immediately visible to all functions across the model and are tracked in the Debugger and Profiler.</td>
+                <td><pre><code>globals.Global_Alerts = (globals.Global_Alerts || 0) + 1;
+if (globals.Global_Alerts &gt; 5) {
+  this.emergencyMode = true;
+}</code></pre></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>2. Aspect Inputs, Port Status, Payloads &amp; FIFO Queue Helpers</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Function / Symbol &amp; Signature</th>
+                <th>Category</th>
+                <th>Detailed Usage Description</th>
+                <th>Usage Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>inputs.I</code>, <code>inputs.P</code>, <code>inputs.R</code>, <code>inputs.C</code>, <code>inputs.T</code></td>
+                <td>Aspect Input Values</td>
+                <td>Reads the incoming signal value(s) delivered to each FRAM aspect port during the current cycle:<br>• <code>null</code> if no active coupling reached that aspect.<br>• A single scalar/object value if exactly one active coupling reached that aspect.<br>• An array of values if multiple active couplings reached that aspect simultaneously.</td>
+                <td><pre><code>if (inputs.I !== null &amp;&amp; inputs.C !== null) {
+  const speedLimit = Number(inputs.C) || 100;
+  this.speed = min(120, speedLimit);
+  return { O: 1 };
+}</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>inputs.I_main</code>, <code>inputs.I_L1</code>, <code>inputs.I_R1</code>, ...<br><code>inputs.ports[portKey]</code></td>
+                <td>Sub-Port Input Values</td>
+                <td>Reads the incoming value received on a specific main vertex or lateral extra sub-port (<code>&lt;Aspect&gt;_main</code>, <code>&lt;Aspect&gt;_L1</code>, <code>&lt;Aspect&gt;_R1</code>, <code>&lt;Aspect&gt;_L2</code>, <code>&lt;Aspect&gt;_R2</code>). Useful when a function differentiates multiple physical channels on the same aspect.</td>
+                <td><pre><code>const primaryIn = inputs.I_main;
+const backupIn  = inputs.I_L1;
+this.activeChannel = primaryIn !== null ? 'MAIN' : (backupIn !== null ? 'BACKUP' : 'NONE');</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>inputs.byLabel[signalLabel]</code><br><code>inputs.&lt;IdentifierLabel&gt;</code></td>
+                <td>Signal-Label Input Values</td>
+                <td>Looks up the incoming signal value by the text label of the incoming coupling (e.g. <code>inputs.byLabel[" clearance granted "]</code>). If the coupling label is a valid JavaScript identifier (such as <code>ClearanceGranted</code>), it is also exposed directly as <code>inputs.ClearanceGranted</code>.</td>
+                <td><pre><code>if (inputs.byLabel['Emergency Stop']) {
+  this.halted = true;
+  return { O: false };
+}</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>inputs.getAll(aspect)</code><br><code>inputs.ports.getAll(aspect)</code></td>
+                <td>Normalized Aspect Array</td>
+                <td>Always returns an array of all active values delivered to <code>aspect</code> (<code>'I'</code>, <code>'P'</code>, <code>'R'</code>, <code>'C'</code>, or <code>'T'</code>) in the current cycle, or an empty array <code>[]</code> if the aspect is inactive. Eliminates the need to check whether <code>inputs.I</code> is a scalar or an array.</td>
+                <td><pre><code>const allControlSignals = inputs.getAll('C');
+this.numControls = allControlSignals.length;</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>isPortActive(portOrSignal)</code><br><code>this.isPortActive(portOrSignal)</code><br><code>inputs.isPortActive(portOrSignal)</code></td>
+                <td>Port &amp; Signal Activity Check</td>
+                <td>Returns <code>true</code> if the target is active in the current cycle, or <code>false</code> otherwise. Accepts:<br>• An aspect letter (<code>'I'</code>, <code>'P'</code>, <code>'R'</code>, <code>'C'</code>, <code>'T'</code>) or <code>'ANY'</code> (true if any incoming port is active).<br>• A specific sub-port key (<code>'I_main'</code>, <code>'I_L1'</code>, <code>'C_R1'</code>).<br>• An incoming coupling signal label (e.g. <code>'Docking Request'</code>).</td>
+                <td><pre><code>if (isPortActive('I_L1') &amp;&amp; isPortActive('Safety Lock')) {
+  this.mode = 'OVERRIDE';
+  return { O: 1 };
+}</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>getVar(varName, portOrSignal?)</code><br><code>getInputVar(varName, portOrSignal?)</code><br><code>this.getVar(...)</code> / <code>inputs.getVar(...)</code><br><code>inputs.vars[varName]</code></td>
+                <td>Payload Variable Lookup</td>
+                <td>Retrieves a named variable <code>varName</code> attached to an incoming token's payload (e.g., returned via <code>return { O: 1, priority: 3 }</code> by an upstream function) or exposed on the upstream source instance.<br>• If <code>portOrSignal</code> is omitted, searches all active incoming ports.<br>• If <code>portOrSignal</code> is an aspect (<code>'I'</code>), sub-port (<code>'I_L1'</code>), or coupling label (<code>'Order'</code>), restricts the lookup to that channel. Returns <code>undefined</code> if not found.</td>
+                <td><pre><code>// Read 'batchSize' specifically from sub-port I_L1, fallback to 10
+const batchSize = getVar('batchSize', 'I_L1') ?? 10;
+const priority  = getVar('priority') ?? 1;
+this.load = batchSize * priority;</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>getSourceInstance(portOrSignal?, index = 0)</code><br><code>this.getSourceInstance(...)</code><br><code>inputs.getSourceInstance(...)</code><br><code>sourceInstance</code> / <code>inputs.sender</code></td>
+                <td>FIFO Queue Head Source Instance</td>
+                <td>Returns the upstream <code>HexFunction</code> instance at the <strong>head of the incoming FIFO token queue</strong> (or at 0-based position <code>index</code>).<br>• <code>portOrSignal</code> (optional): filters by aspect (<code>'I'</code>), sub-port (<code>'I_L1'</code>), coupling signal label (<code>'Arrival'</code>), or upstream function name/node ID.<br>• Calling <code>getSourceInstance()</code> pops only the <strong>first</strong> queued token at the end of the cycle, leaving any remaining simultaneous tokens queued in arrival order for subsequent cycles.</td>
+                <td><pre><code>const ship = getSourceInstance('I');
+if (ship) {
+  this.currentShipId = ship.id;
+  this.cargoTons = ship.cargoTons || 0;
+  // Route response back to that specific ship instance:
+  return { O: 1, ship };
+}</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>getSourceInstances(portOrSignal?)</code><br><code>this.getSourceInstances(...)</code><br><code>inputs.getSourceInstances(...)</code><br><code>sourceInstances</code> / <code>inputs.senders</code></td>
+                <td>FIFO Queue Batch Source Instances</td>
+                <td>Returns an array of <strong>all</strong> upstream <code>HexFunction</code> instances currently waiting in the incoming FIFO queue (optionally filtered by aspect, sub-port, signal label, or upstream function name).<br>• Calling <code>getSourceInstances()</code> marks the matched FIFO queue for <strong>full batch consumption</strong> so all processed tokens are dequeued at the end of the current cycle.</td>
+                <td><pre><code>const waitingRequests = getSourceInstances('I');
+this.batchTotal = 0;
+for (const req of waitingRequests) {
+  this.batchTotal += (req.amount || 1);
+}
+return { O: waitingRequests.length &gt; 0 ? 1 : false };</code></pre></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>3. FMI Cross-Node Variable Inspection &amp; Aspect Aggregation</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Function / Symbol &amp; Signature</th>
+                <th>Category</th>
+                <th>Detailed Usage Description</th>
+                <th>Usage Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>getPortNodeVar(aspect, fnIdOrName, varName)</code><br><code>this.getPortNodeVar(...)</code><br><em>FMI shorthand:</em> <code>&lt;Aspect&gt;&lt;fnId&gt;_&lt;varName&gt;</code></td>
+                <td>Cross-Node Variable Read</td>
+                <td>Reads property <code>this[varName]</code> from a specific active upstream function connected to <code>aspect</code> (<code>'I'</code>, <code>'P'</code>, <code>'R'</code>, <code>'C'</code>, <code>'T'</code>, or <code>'O'</code>).<br>• <code>fnIdOrName</code>: upstream function's display name (e.g. <code>"Radar Check"</code>), node ID (<code>"n3"</code>), or numeric FMI ID (<code>3</code>).<br>• Inside a Container Population, automatically filters sibling instances to the one bound to the same parent container instance (<code>this.parent</code>).<br>• Returns the numeric/string property value if the coupling is active in the current cycle, or <code>0</code> if inactive.</td>
+                <td><pre><code>// Explicit call by upstream function name:
+const radarDelay = getPortNodeVar('I', 'Radar Check', 'Tt');
+// Equivalent FMI shorthand (if Radar Check has fnId 0):
+// const radarDelay = I0_Tt;
+this.Tt = radarDelay + this.Tp;</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>getPortFunVar(aspect, agg, varName)</code><br><code>calcPortVar(aspect, agg, varName)</code><br><code>this.getPortFunVar(...)</code><br><em>FMI shorthand:</em> <code>&lt;Aspect&gt;&lt;agg&gt;_&lt;varName&gt;</code></td>
+                <td>Aspect Port Aggregation</td>
+                <td>Aggregates property <code>varName</code> across all active connected functions on <code>aspect</code>:<br>• <code>aspect</code>: <code>'I'</code>, <code>'O'</code>, <code>'P'</code>, <code>'R'</code>, <code>'C'</code>, <code>'T'</code>, or <code>'A'</code> (aggregates across <strong>all</strong> incoming aspects combined).<br>• <code>agg</code>: <code>'max'</code> (maximum), <code>'min'</code> (minimum), <code>'sum'</code> (sum), <code>'avg'</code> (arithmetic mean), <code>'prd'</code> (product), or <code>'n'</code> (count of active couplings delivering <code>varName</code>).<br>• Returns <code>0</code> when no active connected function exposes a numeric value for <code>varName</code>.</td>
+                <td><pre><code>// Maximum upstream time Tt on Input port I:
+const maxInTime = getPortFunVar('I', 'max', 'Tt'); // or Imax_Tt
+// Average load across ALL incoming ports (I, P, R, C, T):
+const avgAllLoad = getPortFunVar('A', 'avg', 'load'); // or Aavg_load
+// Number of active Control inputs:
+const activeControls = getPortFunVar('C', 'n', 'Tt'); // or Cn_Tt</code></pre></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>4. Output Activation, Sub-Ports, Selective Signals, Payloads &amp; Instance Routing</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Return Key / Property &amp; Syntax</th>
+                <th>Category</th>
+                <th>Detailed Usage Description</th>
+                <th>Usage Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>return { O: 1 }</code><br><code>return { O: value }</code><br><code>return { O: false }</code></td>
+                <td>Standard Output Activation</td>
+                <td>Controls whether the function's Output (<code>O</code>) fires at the end of <code>onUpdate()</code>:<br>• Returning <code>{ O: 1 }</code> (or any non-false value) activates all outgoing couplings from <code>O</code> and delivers <code>value</code> as their input.<br>• Returning <code>{ O: false }</code> or <code>{ O: null }</code> explicitly suppresses all outgoing signals for the current cycle.</td>
+                <td><pre><code>if (this.qualityScore &lt; 0.5) {
+  return { O: false }; // Suppress output
+}
+return { O: this.qualityScore };</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>return { O_main: 1, O_L1: 1, O_R1: false }</code><br><code>return { O: { main: 1, L1: 1 } }</code><br><code>return { O: 1, activePorts: ['O_L1'] }</code></td>
+                <td>Selective Output Sub-Port Firing</td>
+                <td>Fires only specific outgoing Output sub-ports (<code>O_main</code>, <code>O_L1</code>, <code>O_R1</code>, <code>O_L2</code>, <code>O_R2</code>). Couplings attached to sub-ports set to <code>false</code> (or omitted from <code>activePorts</code>) remain inactive during this cycle.</td>
+                <td><pre><code>if (this.pressure &gt; 100) {
+  // Fire only lateral relief valve sub-port O_R1:
+  return { O_main: false, O_R1: this.pressure };
+}
+return { O_main: 1, O_R1: false };</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>return { SignalLabel: 1 }</code><br><code>this.Activate = "SigA | SigB"</code><br><code>return { O: 1, activeOutputs: ["SigA"] }</code></td>
+                <td>Selective Coupling Label Activation</td>
+                <td>Activates <strong>only</strong> the outgoing couplings whose text label matches the specified signal name(s), leaving all other outgoing couplings on <code>O</code> inactive:<br>• Return an object with matching signal label keys (without <code>O: 1</code>).<br>• Or set <code>this.Activate</code> to a pipe (<code>|</code>) or comma (<code>,</code>) separated list of labels before returning <code>{ O: 1 }</code>.<br>• Or pass an array of label strings in <code>activeOutputs</code> (or <code>signals</code>).</td>
+                <td><pre><code>// Approach 1: direct signal key return (without O: 1)
+if (this.conflictDetected) {
+  return { RerouteOrder: 1, severity: 'HIGH' };
+}
+// Approach 2: using this.Activate
+this.Activate = 'NormalClearance | LogTelemetry';
+return { O: 1 };</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>return { O: 1, var1: val1, ... }</code><br><code>return { O: 1, vars: { ... } }</code></td>
+                <td>Outgoing Payload Variables</td>
+                <td>Any extra key-value pairs included in the object returned by <code>onUpdate()</code> (or nested inside <code>vars</code> / <code>data</code> / <code>payload</code>) are carried along with the outgoing signal token and can be read downstream via <code>getVar('var1')</code>, <code>inputs.vars.var1</code>, or <code>getSourceInstance().var1</code>.</td>
+                <td><pre><code>return {
+  O: 1,
+  batchId: this.id,
+  temperature: round(this.temp, 1),
+  cleared: true
+};</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>return { O: 1, targetInst }</code><br><code>return { O: 1, targetInstanceId: "Agent_2" }</code><br><code>return { O: 1, toInstance: 2 }</code></td>
+                <td>Targeted Population Instance Routing</td>
+                <td>Routes the outgoing token exclusively to a single target instance of a downstream population (or parent container population) instead of broadcasting to all instances. You can pass the <code>HexFunction</code> instance reference directly in the return object, or specify <code>targetInstanceId</code> (e.g. <code>"Vessel_2"</code>) or 1-based/ID suffix <code>toInstance</code>.</td>
+                <td><pre><code>const requester = getSourceInstance('I');
+// Reply only to the specific population instance that sent the request:
+return {
+  O: 1,
+  requester,
+  approvedCycle: Cycle
+};</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>return { O: 1, broadcast: true }</code></td>
+                <td>Forced Population Broadcast</td>
+                <td>Forces the outgoing signal to broadcast to <strong>all</strong> active instances of a downstream population, overriding the default automatic 1-to-1 reply affinity when the current function was triggered by a specific upstream population instance.</td>
+                <td><pre><code>// Broadcast weather alert to ALL active aircraft instances:
+return {
+  O: 1,
+  broadcast: true,
+  windShearAlert: true
+};</code></pre></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>5. 3-Tier Hierarchical CSV Table Lookups &amp; Dimensions</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Function / Symbol &amp; Signature</th>
+                <th>Category</th>
+                <th>Detailed Usage Description</th>
+                <th>Usage Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>lookup(row, col)</code> / <code>xref(row, col)</code><br><code>lookup(rowOrKey, colOrField)</code><br><code>this.lookup(row, col)</code> / <code>this.xref(row, col)</code></td>
+                <td>Hierarchical CSV Lookup (Own → Container → Model)</td>
+                <td>Queries a value from the attached CSV table using 3-tier hierarchical fallback (Own Hexagon CSV → Nearest Ancestor Container <code>Shared Data (CSV)</code> → Global Model <code>Global Data (CSV)</code>):<br>• <code>row</code> / <code>rowOrKey</code>: 0-based data row index (<code>0, 1, ...</code>) or a string matching the value in column 0 (primary key lookup).<br>• <code>col</code> / <code>colOrField</code>: 0-based column index (<code>0, 1, ...</code>) or exact column header name (case-insensitive fallback supported).<br>• Automatically coerces numeric cells to JavaScript <code>Number</code>; returns <code>0</code> if out of range or not found.</td>
+                <td><pre><code>// Lookup by primary key 'B737' and column header 'MaxTakeoffWeight':
+const mtow = lookup('B737', 'MaxTakeoffWeight');
+// Lookup by 0-based row index and column header:
+const rowIndex = Cycle % lookup.rows;
+const demand = lookup(rowIndex, 'HourlyDemand');</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>lookup(nodeIdOrName, row, col)</code><br><code>xref(nodeIdOrName, row, col)</code></td>
+                <td>Targeted Node CSV Lookup</td>
+                <td>3-argument overload that queries the CSV table attached to a specific function name, node ID (e.g. <code>"Flight Schedule"</code> or <code>"n5"</code>), or the Global Model (<code>"MODEL"</code> / <code>"__model__"</code>) directly.</td>
+                <td><pre><code>// Read from another hexagon's CSV table by function name:
+const berthLen = lookup('Port Registry', 'Berth_A', 'LengthMeters');</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>lookup.rows</code> / <code>lookupRows(nodeIdOrName?)</code><br><code>lookup.cols</code> / <code>lookupCols(nodeIdOrName?)</code><br><code>xref.rows</code> / <code>xref.cols</code></td>
+                <td>CSV Table Dimensions</td>
+                <td>Returns the total number of data rows (excluding the header row) or columns in the resolved hierarchical CSV table (or in the table of <code>nodeIdOrName</code> when passed to <code>lookupRows(nodeIdOrName)</code> / <code>lookupCols(nodeIdOrName)</code>). Returns <code>0</code> if no CSV is loaded.</td>
+                <td><pre><code>const nRows = lookup.rows;
+let totalCap = 0;
+for (let r = 0; r &lt; nRows; r++) {
+  totalCap += Number(lookup(r, 'Capacity')) || 0;
+}</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>modelLookup(row, col)</code><br><code>modelLookup(rowOrKey, colOrField)</code><br><code>this.modelLookup(row, col)</code><br><code>modelLookup.rows</code> / <code>modelLookupRows()</code><br><code>modelLookup.cols</code> / <code>modelLookupCols()</code></td>
+                <td>Explicit Global Model CSV Lookup</td>
+                <td>Queries the Global Model CSV table (<code>Global Data (CSV)</code> in the Model Properties panel) directly, bypassing any local function or container CSV tables that might otherwise shadow it. Use <code>modelLookup.rows</code> and <code>modelLookup.cols</code> to inspect global table dimensions.</td>
+                <td><pre><code>// Always query the model-level tariff table even if this node has its own CSV:
+const baseRate = modelLookup('Standard', 'RatePerTon');
+const numTiers = modelLookup.rows;</code></pre></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>6. Live External Data Sources (HTTP REST &amp; WebSocket Feeds)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Function / Symbol &amp; Signature</th>
+                <th>Category</th>
+                <th>Detailed Usage Description</th>
+                <th>Usage Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>api(sourceName, path)</code><br><code>API(sourceName, path)</code><br><code>this.api(sourceName, path)</code><br><code>this.API(sourceName, path)</code></td>
+                <td>Live External Data Source Query</td>
+                <td>Synchronously reads a value from a configured external <strong>HTTP REST (<code>GET</code>)</strong> or <strong>WebSocket (<code>ws://</code> / <code>wss://</code>)</strong> Data Source:<br>• <strong>Hierarchical Resolution</strong>: Resolves <code>sourceName</code> in the current function's Data Sources first, then climbs ancestor Containers, and finally checks the Global Model's Data Sources.<br>• <strong>JSON Feeds</strong>: Use dot and bracket path notation (e.g. <code>"current.wind_speed_10m"</code> or <code>"hourly.temperature_2m[0]"</code>). Pass <code>""</code> or <code>"."</code> to inspect the root payload.<br>• <strong>CSV Feeds</strong>: Use <code>"ColumnHeader[rowIndex]"</code> (e.g. <code>"flow_rate[0]"</code>).<br>• Numeric strings are automatically converted to numbers; returns <code>0</code> if the feed is offline or the path does not exist.</td>
+                <td><pre><code>// Query a JSON REST weather source configured on the Model or Container:
+const windKnots = api('HarborWeather', 'current.wind_speed_10m');
+const waveHeight = api('WaveBuoyStream', 'telemetry.significant_wave_m');
+if (windKnots &gt; 35 || waveHeight &gt; 2.5) {
+  this.portClosed = true;
+}</code></pre></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>7. Population Lifecycle, Instance Inspection &amp; Declarative Branch Spawning</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Function / Symbol &amp; Signature</th>
+                <th>Category</th>
+                <th>Detailed Usage Description</th>
+                <th>Usage Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>this.SpawnPayload = { ... }</code><br><code>this.SpawnPayloads = [ { ... }, ... ]</code></td>
+                <td>Declarative Connection-Triggered Spawning</td>
+                <td>Assigned on an upstream function before activating a coupling connected to a downstream population's <strong>Instance Creation Trigger</strong> (<code>spawnTrigger</code>):<br>• <code>this.SpawnPayload = { ... }</code> spawns <strong>1</strong> new instance of the downstream leaf or container population and passes the object as <code>data</code> into <code>onCreate(data, env)</code> (and to all bound child instances for a container population).<br>• <code>this.SpawnPayloads = [p1, p2, ...]</code> spawns <strong>N</strong> instances in a single cycle (one per array item, up to <code>Max Instances</code>) and initializes each with its respective payload object.<br>• Automatically cleared at the end of the cycle.</td>
+                <td><pre><code>// Spawn 2 container population branches with distinct initialization payloads:
+this.SpawnPayloads = [
+  { vesselName: 'MV Aurora', teuCount: 1400, priority: 1 },
+  { vesselName: 'MV Borealis', teuCount: 950, priority: 2 }
+];
+return { O: 1 };</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>getInstance(nameOrId?, index = 0)</code><br><code>this.getInstance(nameOrId?, index = 0)</code></td>
+                <td>Single Population Instance Lookup</td>
+                <td>Returns a specific active <code>HexFunction</code> instance of the target population:<br>• <code>nameOrId</code> (optional): Function display name or node ID (defaults to the current function if omitted).<br>• <code>index</code>: 0-based position in the active instances list (supports negative indices such as <code>-1</code> for the most recently spawned instance) or an exact instance ID string (e.g. <code>"Truck_3"</code>). Returns <code>null</code> if not found.</td>
+                <td><pre><code>// Get the most recently spawned 'Crane' instance:
+const latestCrane = getInstance('Crane', -1);
+if (latestCrane) {
+  this.assignedCraneLoad = latestCrane.currentLoad;
+}</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>getInstances(nameOrId?)</code><br><code>this.getInstances(nameOrId?)</code></td>
+                <td>Population Instance List</td>
+                <td>Returns an array of all currently active (non-terminated) <code>HexFunction</code> instances for the specified function name or node ID (defaults to the current function when <code>nameOrId</code> is omitted).</td>
+                <td><pre><code>const activeVessels = getInstances('Inbound Vessel');
+this.fleetSize = activeVessels.length;
+this.totalCargo = activeVessels.reduce((s, v) =&gt; s + (v.cargo || 0), 0);</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>spawnInstance(nameOrId?, initData?)</code><br><code>createInstance(nameOrId?, initData?)</code><br><code>this.spawnInstance(...)</code><br><code>return { spawn: true, spawnData: { ... } }</code></td>
+                <td>Programmatic Instance Spawning</td>
+                <td>Programmatically spawns a new instance of <code>nameOrId</code> (defaults to the current function) if its active count is below <code>Max Instances</code> (<code>popMax</code>), passing <code>initData</code> to <code>onCreate(data, env)</code>.<br>• If <code>nameOrId</code> is an enclosing <strong>Container Population</strong> (e.g. <code>spawnInstance(this.parent.nodeId, initData)</code>), immediately creates the new container instance and all 1-to-1 bound child instances.<br>• Returns the newly created <code>HexFunction</code> instance (or <code>null</code> if <code>popMax</code> was reached).</td>
+                <td><pre><code>if (this.queueLength &gt; 10) {
+  const worker = spawnInstance('Service Desk', {
+    shift: 'PEAK',
+    speedFactor: 1.25
+  });
+}</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>destroyInstance(nameOrId?, target?)</code><br><code>terminateInstance(nameOrId?, target?)</code><br><code>this.destroy()</code><br><code>return { terminate: true }</code></td>
+                <td>Instance Destruction &amp; Self-Termination</td>
+                <td>Terminates and removes an active population instance (triggering its <code>onDestroy(env, reason)</code> hook right before removal):<br>• <strong>Self-termination</strong>: Call <code>this.destroy()</code>, <code>destroyInstance()</code> with no arguments, or include <code>terminate: true</code> (or <code>destroy: true</code>) in the object returned by <code>onUpdate()</code>. Inside a Container Population, returning <code>{ terminate: true }</code> or calling <code>destroyInstance(this.parent.nodeId, this.parent.id)</code> destroys the entire container branch and its bound child instances.<br>• <strong>Targeted destruction</strong>: Pass <code>nameOrId</code> and a <code>target</code> (instance object, instance ID string <code>"Ship_2"</code>, or 0-based index where <code>-1</code> targets the latest instance). Returns <code>true</code> if an instance was removed.</td>
+                <td><pre><code>// Self-terminate this instance once processing is complete:
+if (this.remainingWork &lt;= 0) {
+  return { O: 1, terminate: true };
+}
+// Or destroy an entire enclosing container population branch:
+// destroyInstance(this.parent.nodeId, this.parent.id);</code></pre></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>8. Mathematical, Trigonometric &amp; Stochastic Distribution Functions</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Function / Symbol &amp; Signature</th>
+                <th>Category</th>
+                <th>Detailed Usage Description</th>
+                <th>Usage Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>π</code> / <code>pi</code> / <code>PI</code><br><code>a ^ b</code> (or <code>a ** b</code>)</td>
+                <td>Constants &amp; Exponentiation</td>
+                <td>Built-in Archimedes' constant <code>π = 3.141592653589793</code> (usable directly as the Greek symbol <code>π</code>, <code>pi</code>, or <code>PI</code>). The caret operator <code>^</code> is automatically compiled to exponentiation (<code>**</code>) in FMI/HiFRAM expressions.</td>
+                <td><pre><code>const radius = 2.5;
+this.area = π * (radius ^ 2);</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>abs(x)</code></td>
+                <td>Absolute Value</td>
+                <td>Returns the non-negative magnitude <code>|x|</code> of a numeric value <code>x</code>.</td>
+                <td><pre><code>this.deviation = abs(this.measured - this.target);</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>int(x)</code></td>
+                <td>Integer Truncation</td>
+                <td>Truncates the fractional part of <code>x</code> toward zero (equivalent to <code>Math.trunc(Number(x))</code>), returning <code>0</code> if <code>x</code> is non-numeric.</td>
+                <td><pre><code>this.wholeUnits = int(14.9);  // 14
+this.negTrunc   = int(-3.8);  // -3</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>round(x, decimals = 0)</code></td>
+                <td>Precision Rounding</td>
+                <td>Rounds <code>x</code> to the specified number of decimal places <code>decimals</code> (defaults to <code>0</code>, returning the nearest integer).</td>
+                <td><pre><code>this.efficiency = round(0.87654, 2); // 0.88
+this.nearestInt = round(4.6);        // 5</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>ceil(x)</code><br><code>ceiling(x)</code></td>
+                <td>Ceiling Rounding</td>
+                <td>Returns the smallest integer greater than or equal to <code>x</code> (&ge; <code>x</code>). Both <code>ceil(x)</code> and FMI-compatible <code>ceiling(x)</code> are supported.</td>
+                <td><pre><code>this.tripsNeeded = ceiling(42 / 10); // 5</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>floor(x)</code></td>
+                <td>Floor Rounding</td>
+                <td>Returns the largest integer less than or equal to <code>x</code> (&le; <code>x</code>).</td>
+                <td><pre><code>this.fullPallets = floor(48 / 10); // 4</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>min(...vals)</code><br><code>max(...vals)</code></td>
+                <td>Extrema</td>
+                <td>Returns the minimum or maximum value across any number of numeric arguments (<code>min(a, b, c)</code>), or across an array passed as the first argument (<code>max([a, b, c])</code>).</td>
+                <td><pre><code>this.clamped = min(100, max(0, this.rawScore));
+this.peak = max([this.s1, this.s2, this.s3]);</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>sqrt(x)</code><br><code>exp(x)</code><br><code>log(x)</code></td>
+                <td>Algebraic &amp; Exponential</td>
+                <td>Standard algebraic functions:<br>• <code>sqrt(x)</code>: Principal square root &radic;<code>x</code>.<br>• <code>exp(x)</code>: Base-<em>e</em> exponential <em>e</em><sup>x</sup>.<br>• <code>log(x)</code>: Natural logarithm ln(<code>x</code>).</td>
+                <td><pre><code>this.rms = sqrt((this.dx ^ 2) + (this.dy ^ 2));
+this.decay = exp(-0.15 * Cycle);
+this.logScale = log(max(1, this.volume));</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>sin(x)</code><br><code>cos(x)</code><br><code>tan(x)</code></td>
+                <td>Trigonometry</td>
+                <td>Standard trigonometric functions accepting angles in <strong>radians</strong>.</td>
+                <td><pre><code>// Periodic daily demand wave over a 24-cycle period:
+const phase = (2 * π * Cycle) / 24;
+this.cyclicDemand = 50 + 20 * sin(phase);</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>rnd()</code></td>
+                <td>Uniform Float Generator</td>
+                <td>Returns a pseudo-random floating-point number uniformly distributed in the half-open interval <code>[0, 1)</code>.</td>
+                <td><pre><code>// 15% probability of equipment fault this cycle:
+this.hasFault = rnd() &lt; 0.15;</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>rndi(min, max)</code></td>
+                <td>Uniform Integer Generator</td>
+                <td>Returns a pseudo-random integer uniformly distributed in the closed interval <code>[min, max]</code> (both endpoints inclusive).</td>
+                <td><pre><code>// Random inspection duration between 3 and 8 minutes:
+this.inspectionMin = rndi(3, 8);</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>rnorm(mu = 0, sigma = 1)</code></td>
+                <td>Gaussian Float Generator</td>
+                <td>Returns a continuous normally distributed random float <code>N(&mu;, &sigma;&sup2;)</code> with mean <code>mu</code> and standard deviation <code>sigma</code> (generated via the Box-Muller transform).</td>
+                <td><pre><code>// Realistic operator response time (mean 4.5s, std dev 0.8s):
+this.responseTime = max(1.0, round(rnorm(4.5, 0.8), 2));</code></pre></td>
+              </tr>
+              <tr>
+                <td><code>rnormi(mu = 0, sigma = 1)</code></td>
+                <td>Gaussian Integer Generator</td>
+                <td>Returns a normally distributed random value with mean <code>mu</code> and standard deviation <code>sigma</code>, rounded to the nearest integer (<code>Math.round(rnorm(mu, sigma))</code>).</td>
+                <td><pre><code>// Normally distributed batch arrivals around 25 items:
+this.arrivals = max(0, rnormi(25, 4));</code></pre></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 11. CSV DATA & LIVE EXTERNAL DATA SOURCES -->
+      <section class="doc-section" id="sec-csv-lookup">
+        <div class="section-eyebrow">Section 11</div>
+        <h2>Hierarchical CSV Lookup Tables &amp; External Live Data Sources (<code>api()</code>)</h2>
+        <div class="card-grid">
+          <div class="info-card">
+            <h4>📊 3-Tier Hierarchical CSV Tables (<code>lookup</code> &amp; <code>modelLookup</code>)</h4>
+            <ul>
+              <li><strong>Local, Container &amp; Global Scope:</strong> Attach a CSV table to any Leaf or Container via <strong>Inspector → Behavior &amp; Data → Attached Data (CSV)</strong>, or attach a model-wide table when no node is selected via <strong>Model Inspector → Behavior &amp; Data → Global Data (CSV)</strong>.</li>
+              <li><strong>Built-In CSV Table Editor:</strong> Click <strong>➕ New Table</strong> or <strong>✏️ View &amp; Edit</strong> to edit cells/headers inline, add/delete rows and columns, reorder rows via drag-and-drop (<code>⋮⋮</code>) or <kbd>Alt</kbd>+<kbd>↑/↓</kbd>, and export to <code>.csv</code>.</li>
+              <li><strong>Automatic Fallback &amp; Direct Access:</strong> Calling <code>lookup(rowOrKey, colOrField)</code> (or <code>xref</code>) checks the function’s own CSV first, then ancestor containers, and finally the Global Model CSV. Call <code>modelLookup(rowOrKey, colOrField)</code> or <code>lookup('MODEL', rowOrKey, colOrField)</code> to read the Global Model CSV directly, or <code>lookup('OtherHexName', row, col)</code> for another function's table.</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>🌐 External Live Data Sources (<code>api(sourceName, path)</code>)</h4>
+            <ul>
+              <li><strong>HTTP REST &amp; WebSocket Feeds:</strong> Configure external data sources at the Hexagon, Container, or Global Model level via <strong>Behavior &amp; Data → Source Data → 🌐 + Add Source Data</strong>.</li>
+              <li><strong>Protocols &amp; Formats:</strong> Supports <code>HTTP / REST (GET)</code> and <code>WebSocket (ws/wss)</code> with automatic parsing of <code>JSON</code> and <code>CSV</code> payloads (including multi-block CSV feeds such as Open-Meteo).</li>
+              <li><strong>Sampling Timing &amp; Refresh:</strong> Choose <code>onActivation</code> (latched when the function fires), <code>live</code> (continuous real-time read), or <code>onExit</code> (refreshed after completion), plus an optional periodic refresh interval (seconds). Child hexagons can override timing per source.</li>
+              <li><strong>Local-Only API Keys &amp; Path Explorer:</strong> Optional Auth Header &amp; API Key credentials are stored strictly in browser <code>localStorage</code> (never exported in <code>.xfmv</code>). Click <strong>🔌 Test / Fetch Now</strong> in the modal to test the connection and browse clickable sample paths (e.g. <code>api("weather", "current.temperature_2m")</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. SCRIPT DEBUGGER & BREAKPOINTS -->
+      <section class="doc-section" id="sec-debugger">
+        <div class="section-eyebrow">Section 12</div>
+        <h2>Floating / Dockable Script Debugger (<kbd>🐞</kbd> / <kbd>D</kbd>), Code Folding &amp; Breakpoints</h2>
+        <p>
+          Press <kbd>D</kbd> or click <strong>🐞</strong> in the playbar (or <strong>Open Script &amp; Debugger</strong> in the Function or Model Inspector) to launch the interactive development environment for any Leaf, Container, or the <strong>Global Model Base (<code>__model__</code>)</strong> (pressing <kbd>D</kbd> with no node selected opens <code>Model (Global)</code> automatically):
+        </p>
+        <div class="card-grid">
+          <div class="info-card">
+            <h4>💻 ES6 Code Editor, Code Folding &amp; Occurrence Highlighting</h4>
+            <p>Features syntax highlighting, line numbers, error diagnostics, target selector (including <code>Model (Global)</code>), and real-time <strong>IntelliSense autocomplete</strong>. Click the gutter arrows (<code>▾</code> / <code>▸</code>), the inline <code>⋯ } (N lines)</code> pills, or the header buttons <strong><code>⊟ Fold All</code></strong> (<kbd>Alt+Shift+[</kbd>) and <strong><code>⊞ Expand All</code></strong> (<kbd>Alt+Shift+]</kbd>) to fold/unfold classes, methods, control blocks, arrays, and multi-line comments. Selecting or double-clicking any identifier highlights all whole-word occurrences across the script and displays a live match counter badge in the header (<kbd>Esc</kbd> to clear).</p>
+          </div>
+          <div class="info-card">
+            <h4>🔴 Gutter Line Breakpoints &amp; Isolated Test Run</h4>
+            <p>Click any <strong>line number in the left editor gutter</strong> to toggle a red breakpoint on a function script or the Global Model script (<code>modelBreakpoints</code>) — folded blocks display a special indicator when they contain hidden breakpoints and automatically unfold when execution pauses on them. Click <strong>▶ Debug / Test Run</strong> to test the script in isolation using mock values from <strong>Test Inputs ⚙</strong>.</p>
+          </div>
+          <div class="info-card">
+            <h4>🔭 Watched Variables &amp; Resizable Variable Tables</h4>
+            <p>The <strong>Variables</strong> tab displays all local, container-inherited (<code>Shared</code>), and model-inherited (<code>Model</code>) properties of the inspected instance, and lets you add <strong>Watched Variables</strong> targeting <code>★ This</code>, <code>🌐 Model (HexFunction Base)</code>, any other hexagon, or custom JS expressions. Drag column dividers in the table header to resize columns (double-click to reset).</p>
+          </div>
+          <div class="info-card">
+            <h4>📋 Console Logs &amp; Browser DevTools (<kbd>F12</kbd>)</h4>
+            <p>Use <code>console.log()</code>, <code>console.warn()</code>, and <code>console.error()</code> inside scripts to output to the filterable <strong>Console Logs</strong> pane, or insert a <code>debugger;</code> statement to pause inside browser DevTools (<kbd>F12</kbd>).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. IMPORT, EXPORT & REPORTS -->
+      <section class="doc-section" id="sec-io">
+        <div class="section-eyebrow">Section 13</div>
+        <h2>File Import, Export, Diagrams &amp; Technical Reports</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Menu Command</th>
+                <th>Format</th>
+                <th>Capabilities &amp; Options</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Import File (.hifram, .xfmv)...</strong></td>
+                <td><code>.hifram</code>, <code>.xfmv</code></td>
+                <td>Imports native HiFRAM JSON or FRAM Model Visualiser XML files (including FMI Basic+ V3 metadata equations, macros, data tables, data sources, and model/node styles) with a live <strong>Loading Progress Overlay</strong>. Offers the choice to <strong>Open as New Model</strong> or <strong>Add to Current Model (Merge)</strong>, and saves to the <strong>Recent Files</strong> menu.</td>
+              </tr>
+              <tr>
+                <td><strong>Export HiFRAM (.hifram / JSON)</strong></td>
+                <td><code>.hifram</code></td>
+                <td>Saves the complete model including hierarchy, populations, Leaf/Container/Model <code>HexFunction</code> scripts, breakpoints, local/container/global CSV tables, Data Sources, watched variables, function images, and full Model/Node/Edge style configurations (<code>modelStyle</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Export xFMV (FRAM Model Visualiser)</strong></td>
+                <td><code>.xfmv</code></td>
+                <td>Exports a standard XML file compatible with the FRAM Model Visualiser and FMI interpreter, with full round-trip preservation of <code>&lt;ModelScript&gt;</code>, <code>&lt;ModelBreakpoints&gt;</code>, <code>&lt;ModelStyle&gt;</code>, per-node/edge <code>&lt;Style&gt;</code>, <code>&lt;DataTables&gt;</code>, <code>&lt;DataSources&gt;</code>, <code>&lt;DataUses&gt;</code>, and <code>&lt;Macros&gt;</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Export CSV</strong></td>
+                <td><code>.csv</code></td>
+                <td>Exports structured tabular data of all model functions, aspects, and couplings.</td>
+              </tr>
+              <tr>
+                <td><strong>Export Diagram (SVG / PNG / JPEG)...</strong></td>
+                <td><code>.svg</code>, <code>.png</code>, <code>.jpg</code></td>
+                <td>Exports publication-ready vector or high-resolution raster diagrams. Choose between <strong>Entire diagram</strong> or <strong>Selected part only</strong>, and <strong>With background</strong> (uses your custom Model Style canvas &amp; grid colours) or <strong>Without background</strong> (transparent PNG/SVG or crisp white JPEG).</td>
+              </tr>
+              <tr>
+                <td><strong>Export Model Report (HTML / Markdown)...</strong></td>
+                <td><code>.html</code>, <code>.md</code></td>
+                <td>Generates a comprehensive verbose technical report in English (with built-in Print/PDF stylesheet) embedding an <strong>Overall Model Visual Diagram</strong> and an individual <strong>Visual Diagram for every Parent (Container) and Leaf Hexagon</strong>, alongside Summary Metrics, Hierarchy Tree, Global/Shared Variables, Full CSV Lookup Tables (Global, Container &amp; Leaf), External HTTP/WebSocket Data Sources &amp; Timing Overrides, Custom Macros &amp; Watched Variables, Functions (Operational Roles, Execution Schedules, Populations, 6 Aspects, Sub-Ports, Coordinates, Styles &amp; Images), Couplings &amp; End-to-End Resonance Paths, Diagnostic Audit, and syntax-highlighted Simulation Scripts with Breakpoints.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 14. AI ASSISTANT, CLOUD & ISSUE REPORTER -->
+      <section class="doc-section" id="sec-ai-cloud">
+        <div class="section-eyebrow">Section 14</div>
+        <h2>AI Modeling Assistant (Projects &amp; Sessions), Cloud Storage &amp; Issue Reporter</h2>
+        <div class="card-grid-3">
+          <div class="info-card">
+            <h4>🤖 AI Chat Projects, Sessions &amp; Multimodal File Attachments</h4>
+            <p>Click <strong>AI Chat</strong> in the header to open the assistant. Organize conversations into named <strong>Projects</strong> and multiple <strong>Chat Sessions</strong> per project (create <code>+</code>, rename <code>✎</code>, delete <code>🗑</code>, and export/import portable <code>.hifram-project.json</code> or <code>.hifram-chat.json</code> files across browsers and PCs). Click the <strong><code>📎</code> Attach files</strong> button, drag-and-drop files onto the chat panel, or paste from the clipboard to attach <strong>PDF (<code>.pdf</code>)</strong>, <strong>Word (<code>.docx</code>)</strong>, <strong>Text/Markdown/CSV/JSON/xFMV/HiFRAM</strong>, and <strong>Images (<code>.png, .jpg, .webp, .gif, .bmp</code>)</strong>. In <strong>⚙ Settings</strong>, choose your provider (<strong>OpenAI</strong>, <strong>Anthropic Claude</strong>, <strong>Google Gemini</strong>, or <strong>Custom</strong>) and select your preferred model to generate whole models, apply undoable canvas actions, configure CSV/Data Sources, or write Leaf, Container, and Global Model (<code>__model__</code>) <code>HexFunction</code> scripts.</p>
+          </div>
+          <div class="info-card">
+            <h4>☁️ Personal Cloud Storage</h4>
+            <p>When signed in, use <strong>File → Save to Cloud</strong> and <strong>File → Open Cloud Models...</strong> to store, update, or fork models in your private Firebase Cloud workspace across devices.</p>
+          </div>
+          <div class="info-card">
+            <h4>🐛 Issue Reporter &amp; Snapshots</h4>
+            <p>Click <strong>Report Issue</strong> to submit bug reports or feature requests. Check <strong>Attach current model snapshot</strong> to include the exact state of your model for rapid reproduction and resolution.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15. KEYBOARD & MOUSE SHORTCUTS -->
+      <section class="doc-section" id="sec-shortcuts">
+        <div class="section-eyebrow">Section 15</div>
+        <h2>Complete Keyboard &amp; Mouse Shortcuts Reference</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Shortcut / Gesture</th>
+                <th>Category</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><kbd>N</kbd> or <kbd>Double-Click Canvas</kbd></td>
+                <td>Creation</td>
+                <td>Create a new function hexagon and immediately edit its name inline.</td>
+              </tr>
+              <tr>
+                <td><kbd>Click Function / Coupling Name</kbd></td>
+                <td>Inline Editing</td>
+                <td>Edit the function name or coupling label directly on the canvas (<kbd>Enter</kbd> to save, <kbd>Esc</kbd> to cancel).</td>
+              </tr>
+              <tr>
+                <td><kbd>Double-Click Hexagon</kbd></td>
+                <td>Hierarchy</td>
+                <td>Create a new child function directly inside the hexagon (automatically expanding it inline while preserving its compact scale).</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> + <kbd>Double-Click Hexagon</kbd></td>
+                <td>Hierarchy</td>
+                <td>Drill-in to open the container hexagon’s dedicated internal sub-model view (also via double-click in the left Hierarchy tree).</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> + <kbd>Drag Hexagon</kbd></td>
+                <td>Hierarchy</td>
+                <td>Move a function into another hexagon as a child, or drag it out of an expanded container.</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> + <kbd>Drag Resize Handle</kbd></td>
+                <td>Styling</td>
+                <td>Resize the selected hexagon uniformly along both X and Y axes.</td>
+              </tr>
+              <tr>
+                <td><kbd>Drag from Port (or +)</kbd></td>
+                <td>Couplings</td>
+                <td>Draw an elastic coupling line to a target port and open the inline label editor.</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> + <kbd>Click Coupling</kbd></td>
+                <td>Couplings</td>
+                <td>Add or remove a coupling from a multi-coupling selection.</td>
+              </tr>
+              <tr>
+                <td><kbd>Shift</kbd> + <kbd>Click Coupling</kbd></td>
+                <td>Couplings</td>
+                <td>Select all couplings in the model that share the same label.</td>
+              </tr>
+              <tr>
+                <td><kbd>Wheel</kbd> / <kbd>Space</kbd> + <kbd>Drag</kbd></td>
+                <td>Navigation</td>
+                <td>Smooth continuous zoom / pan the canvas (also supports Middle-Click drag or empty-canvas drag).</td>
+              </tr>
+              <tr>
+                <td><kbd>F</kbd></td>
+                <td>Navigation</td>
+                <td>Fit the active selection (selected functions, coupling, or port)—or the entire model when nothing is selected—into the viewport.</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> + <kbd>A</kbd></td>
+                <td>Selection</td>
+                <td>Select all visible functions on the canvas at the current hierarchy level.</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> + <kbd>Click</kbd> / <kbd>Marquee Drag</kbd></td>
+                <td>Selection</td>
+                <td>Add/remove functions from multi-selection or box-select multiple functions.</td>
+              </tr>
+              <tr>
+                <td><kbd>Shift</kbd> + <kbd>Click Function</kbd></td>
+                <td>Selection</td>
+                <td>Select a contiguous range of functions in the Model Hierarchy tree (or on the canvas).</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Y</kbd></td>
+                <td>History</td>
+                <td>Undo / Redo any modeling, styling, or AI action.</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> + <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td>
+                <td>Clipboard</td>
+                <td>Copy, Cut, and Paste selected functions.</td>
+              </tr>
+              <tr>
+                <td><kbd>Delete</kbd> / <kbd>Backspace</kbd></td>
+                <td>Editing</td>
+                <td>Delete the selected function(s), extra sub-port, or selected coupling(s).</td>
+              </tr>
+              <tr>
+                <td><kbd>Right-Click Hexagon</kbd></td>
+                <td>Context Menu</td>
+                <td>Open the quick action menu for the hexagon (rename, drill-in, expand, debug, duplicate, delete).</td>
+              </tr>
+              <tr>
+                <td><kbd>D</kbd></td>
+                <td>Debugging</td>
+                <td>Open the ES6 Script Debugger on the selected function or Global Model Base (<code>__model__</code>).</td>
+              </tr>
+              <tr>
+                <td><kbd>Click Line Number / ▾ in Debugger</kbd></td>
+                <td>Debugging</td>
+                <td>Toggle a red execution breakpoint on that line, or click <code>▾</code> / <code>▸</code> to fold/unfold a code block.</td>
+              </tr>
+              <tr>
+                <td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>[</kbd> / <kbd>]</kbd></td>
+                <td>Debugging</td>
+                <td>Fold All (<code>⊟</code>) / Expand All (<code>⊞</code>) code blocks in the Script Debugger editor.</td>
+              </tr>
+              <tr>
+                <td><kbd>?</kbd> or <kbd>F1</kbd></td>
+                <td>Help</td>
+                <td>Open the In-App Help Center modal inside HiFRAM.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function initHelpManual() {
+      const searchInput = document.getElementById('manualSearchInput');
+      const sections = Array.from(document.querySelectorAll('.doc-section'));
+      const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+      const emptyState = document.getElementById('searchEmptyState');
+      const backBtn = document.getElementById('btnBackToApp');
+
+      // Live filter sections by search query
+      function filterSections() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+        sections.forEach(sec => {
+          if (!q) {
+            sec.style.display = '';
+            visibleCount++;
+            return;
+          }
+          const text = sec.textContent.toLowerCase();
+          const match = text.includes(q);
+          sec.style.display = match ? '' : 'none';
+          if (match) visibleCount++;
+        });
+        emptyState.style.display = (visibleCount === 0) ? 'block' : 'none';
+      }
+
+      searchInput.addEventListener('input', filterSections);
+
+      // Focus search on '/' or Ctrl+K
+      window.addEventListener('keydown', (e) => {
+        if ((e.key === '/' && document.activeElement !== searchInput) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        } else if (e.key === 'Escape' && document.activeElement === searchInput && searchInput.value) {
+          searchInput.value = '';
+          filterSections();
+        }
+      });
+
+      // Active TOC scroll-spy
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = '#' + entry.target.id;
+            tocLinks.forEach(link => {
+              link.classList.toggle('active', link.getAttribute('href') === id);
+            });
+          }
+        });
+      }, { rootMargin: '-80px 0px -65% 0px', threshold: 0 });
+
+      sections.forEach(sec => observer.observe(sec));
+    })();
+  </script>
+</body>
+</html>

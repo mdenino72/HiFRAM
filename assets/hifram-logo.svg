@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" width="320" height="80">
+  <defs>
+    <radialGradient id="hexOuterGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </radialGradient>
+    <radialGradient id="hexInnerGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </radialGradient>
+    <filter id="subtleGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#000000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Nested Fractal Hexagon Mark (Oriented with HiFRAM Canonical Aspect Vertices) -->
+  <g transform="translate(8, 8)">
+    <!-- Outer Macro Hexagon -->
+    <polygon points="58.5,32 45.25,54.95 18.75,54.95 5.5,32 18.75,9.05 45.25,9.05"
+             fill="url(#hexOuterGrad)" stroke="#334155" stroke-width="2" stroke-linejoin="round"
+             filter="url(#subtleGlow)"/>
+
+    <!-- Aspect Coupling Rays (Vertex to Vertex) -->
+    <!-- I (Input) -->
+    <line x1="18.5" y1="32" x2="5.5" y2="32" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="2.5,1.5" stroke-linecap="round"/>
+    <!-- O (Output) -->
+    <line x1="45.5" y1="32" x2="58.5" y2="32" stroke="#15803d" stroke-width="1.5" stroke-dasharray="2.5,1.5" stroke-linecap="round"/>
+    <!-- P (Precondition) -->
+    <line x1="25.25" y1="43.7" x2="18.75" y2="54.95" stroke="#b45309" stroke-width="1.5" stroke-dasharray="2.5,1.5" stroke-linecap="round"/>
+    <!-- R (Resource) -->
+    <line x1="38.75" y1="43.7" x2="45.25" y2="54.95" stroke="#7e22ce" stroke-width="1.5" stroke-dasharray="2.5,1.5" stroke-linecap="round"/>
+    <!-- C (Control) -->
+    <line x1="38.75" y1="20.3" x2="45.25" y2="9.05" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="2.5,1.5" stroke-linecap="round"/>
+    <!-- T (Time) -->
+    <line x1="25.25" y1="20.3" x2="18.75" y2="9.05" stroke="#db2777" stroke-width="1.5" stroke-dasharray="2.5,1.5" stroke-linecap="round"/>
+
+    <!-- Inner Nested Child Hexagon -->
+    <polygon points="45.5,32 38.75,43.7 25.25,43.7 18.5,32 25.25,20.3 38.75,20.3"
+             fill="url(#hexInnerGrad)" stroke="#b8502f" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Inner Aspect Vertex Anchors -->
+    <circle cx="18.5" cy="32" r="1.3" fill="#1d4ed8"/>
+    <circle cx="45.5" cy="32" r="1.3" fill="#15803d"/>
+    <circle cx="25.25" cy="43.7" r="1.3" fill="#b45309"/>
+    <circle cx="38.75" cy="43.7" r="1.3" fill="#7e22ce"/>
+    <circle cx="38.75" cy="20.3" r="1.3" fill="#b91c1c"/>
+    <circle cx="25.25" cy="20.3" r="1.3" fill="#db2777"/>
+
+    <!-- Core Identifier 'H' -->
+    <text x="32" y="36.8" font-family="'IBM Plex Sans', -apple-system, sans-serif" font-weight="800" font-size="13"
+          fill="#b8502f" text-anchor="middle">H</text>
+
+    <!-- 6 Canonical HiFRAM Aspect Dots on the Outer Vertices (Spigoli) -->
+    <circle cx="5.5" cy="32" r="3.3" fill="#1d4ed8" stroke="#0f172a" stroke-width="1.2"/> <!-- I -->
+    <circle cx="58.5" cy="32" r="3.3" fill="#15803d" stroke="#0f172a" stroke-width="1.2"/> <!-- O -->
+    <circle cx="18.75" cy="54.95" r="3.3" fill="#b45309" stroke="#0f172a" stroke-width="1.2"/> <!-- P -->
+    <circle cx="45.25" cy="54.95" r="3.3" fill="#7e22ce" stroke="#0f172a" stroke-width="1.2"/> <!-- R -->
+    <circle cx="45.25" cy="9.05" r="3.3" fill="#b91c1c" stroke="#0f172a" stroke-width="1.2"/> <!-- C -->
+    <circle cx="18.75" cy="9.05" r="3.3" fill="#db2777" stroke="#0f172a" stroke-width="1.2"/> <!-- T -->
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="82" y="38" font-family="'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-weight="700" font-size="24" fill="#1e293b" letter-spacing="0.02em">HiFRAM</text>
+  <text x="82" y="55" font-family="'IBM Plex Mono', 'SF Mono', monospace" font-weight="600" font-size="9" fill="#64748b" letter-spacing="0.08em">HIERARCHICAL FRAM MODELER</text>
+</svg>

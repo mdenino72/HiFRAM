@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="hexOuterGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </radialGradient>
+    <radialGradient id="hexInnerGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </radialGradient>
+    <filter id="subtleGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Macro Hexagon (Canonical HiFRAM Orientation: I-left, O-right, C/T-top, P/R-bottom) -->
+  <polygon points="58.5,32 45.25,54.95 18.75,54.95 5.5,32 18.75,9.05 45.25,9.05"
+           fill="url(#hexOuterGrad)" stroke="#f1f5f9" stroke-width="2.2" stroke-linejoin="round"
+           filter="url(#subtleGlow)"/>
+
+  <!-- Aspect Coupling Rays (Connecting inner hexagon vertices directly to outer hexagon vertices) -->
+  <!-- I (Input) - 180° -->
+  <line x1="18.5" y1="32" x2="5.5" y2="32" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="2.5,1.5" stroke-linecap="round"/>
+  <!-- O (Output) - 0° -->
+  <line x1="45.5" y1="32" x2="58.5" y2="32" stroke="#15803d" stroke-width="1.5" stroke-dasharray="2.5,1.5" stroke-linecap="round"/>
+  <!-- P (Precondition) - 120° -->
+  <line x1="25.25" y1="43.7" x2="18.75" y2="54.95" stroke="#b45309" stroke-width="1.5" stroke-dasharray="2.5,1.5" stroke-linecap="round"/>
+  <!-- R (Resource) - 60° -->
+  <line x1="38.75" y1="43.7" x2="45.25" y2="54.95" stroke="#7e22ce" stroke-width="1.5" stroke-dasharray="2.5,1.5" stroke-linecap="round"/>
+  <!-- C (Control) - 300° -->
+  <line x1="38.75" y1="20.3" x2="45.25" y2="9.05" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="2.5,1.5" stroke-linecap="round"/>
+  <!-- T (Time) - 240° -->
+  <line x1="25.25" y1="20.3" x2="18.75" y2="9.05" stroke="#db2777" stroke-width="1.5" stroke-dasharray="2.5,1.5" stroke-linecap="round"/>
+
+  <!-- Inner Nested Child Hexagon (Hierarchical Sub-Model) -->
+  <polygon points="45.5,32 38.75,43.7 25.25,43.7 18.5,32 25.25,20.3 38.75,20.3"
+           fill="url(#hexInnerGrad)" stroke="#b8502f" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Inner Aspect Vertex Anchors -->
+  <circle cx="18.5" cy="32" r="1.3" fill="#1d4ed8"/>
+  <circle cx="45.5" cy="32" r="1.3" fill="#15803d"/>
+  <circle cx="25.25" cy="43.7" r="1.3" fill="#b45309"/>
+  <circle cx="38.75" cy="43.7" r="1.3" fill="#7e22ce"/>
+  <circle cx="38.75" cy="20.3" r="1.3" fill="#b91c1c"/>
+  <circle cx="25.25" cy="20.3" r="1.3" fill="#db2777"/>
+
+  <!-- Core Identifier 'H' (Hierarchical / Hollnagel) -->
+  <text x="32" y="36.8" font-family="'IBM Plex Sans', -apple-system, sans-serif" font-weight="800" font-size="13"
+        fill="#b8502f" text-anchor="middle">H</text>
+
+  <!-- 6 Canonical HiFRAM Aspect Dots on the Outer Vertices (Spigoli) -->
+  <!-- I: Input (Blue) -->
+  <circle cx="5.5" cy="32" r="3.3" fill="#1d4ed8" stroke="#0f172a" stroke-width="1.2"/>
+  <!-- O: Output (Green) -->
+  <circle cx="58.5" cy="32" r="3.3" fill="#15803d" stroke="#0f172a" stroke-width="1.2"/>
+  <!-- P: Precondition (Amber) -->
+  <circle cx="18.75" cy="54.95" r="3.3" fill="#b45309" stroke="#0f172a" stroke-width="1.2"/>
+  <!-- R: Resource (Purple) -->
+  <circle cx="45.25" cy="54.95" r="3.3" fill="#7e22ce" stroke="#0f172a" stroke-width="1.2"/>
+  <!-- C: Control (Red) -->
+  <circle cx="45.25" cy="9.05" r="3.3" fill="#b91c1c" stroke="#0f172a" stroke-width="1.2"/>
+  <!-- T: Time (Fuchsia) -->
+  <circle cx="18.75" cy="9.05" r="3.3" fill="#db2777" stroke="#0f172a" stroke-width="1.2"/>
+</svg>

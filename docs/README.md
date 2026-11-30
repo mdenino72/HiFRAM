@@ -1,0 +1,42 @@
+# HiFRAM Documentation (v0.9.1)
+
+This folder contains the complete English User Manual for **HiFRAM (Hierarchical Functional Resonance Modeler) v0.9.1** in both **printable PDF** and **standalone navigable HTML** formats.
+
+## Available Formats
+
+| Format | Location / Link | Description |
+| :--- | :--- | :--- |
+| **Live Online Manual (Hosted)** | [https://hifram-app.web.app/help.html](https://hifram-app.web.app/help.html) | Always-current interactive online manual hosted alongside the HiFRAM web application. |
+| **User Manual (PDF)** | [`HiFRAM_User_Manual_v0.9.1.pdf`](HiFRAM_User_Manual_v0.9.1.pdf) | Print-ready, offline PDF edition of the complete v0.9.1 manual. |
+| **Navigable HTML Manual (GitHub Pages)** | [https://mdenino72.github.io/HiFRAM/](https://mdenino72.github.io/HiFRAM/) ([`index.html`](index.html)) | Standalone searchable English HTML manual with sticky Table of Contents, scroll-spy, keyboard search (`/` or `Ctrl+K`), and direct links to [HiFRAM](https://hifram-app.web.app/) and the YouTube video series. |
+
+### GitHub Pages Publishing
+
+Because [`index.html`](index.html) is placed inside the `docs/` folder, GitHub Pages serves the navigable manual directly from branch **`main`**, folder **`/docs`**, at:
+
+> **[https://mdenino72.github.io/HiFRAM/](https://mdenino72.github.io/HiFRAM/)**
+
+---
+
+## Manual Table of Contents
+
+1. **Overview &amp; Core Architecture**
+2. **Video Tutorials Series** ([Episode 0](https://youtu.be/v3PbI6zFCwY), [Part 1](https://youtu.be/Xl40fpzetzU), [Part 2](https://youtu.be/aikzlbiuXGM), [Part 3](https://youtu.be/TuEgep8gXp8))
+3. **Quick-Start Workflow in 4 Steps**
+4. **Workspace &amp; Interface Layout**
+5. **FRAM Functions, The 6 Aspects, ModelStyle &amp; Function Images**
+6. **Couplings, Extra Sub-Ports, Multi-Edge Selection &amp; 4-Pass Tidy Layout**
+7. **Multi-Level Hierarchy &amp; 3-Tier OOP Inheritance (`Model → Container → Leaf`)**
+8. **Populations &amp; Multi-Agent Dynamics**
+9. **Live Structural Validation Rules &amp; Click-to-Zoom**
+10. **FMI Simulation Engine, Firing Rules, FIFO Queues &amp; Live Variables**
+11. **ES6 Behavioral Scripting, Hexagon Lifecycle (`onCreate → onStart → onUpdate → onDestroy`) &amp; Runtime API**
+12. **Hierarchical CSV Lookup Tables &amp; External Live Data Sources (`api()`)**
+13. **Floating / Dockable Script Debugger, Code Folding &amp; Breakpoints**
+14. **File Import, Export, Diagrams &amp; Technical Reports**
+15. **AI Modeling Assistant (Projects &amp; Sessions), Cloud Storage &amp; Issue Reporter**
+16. **Complete Keyboard &amp; Mouse Shortcuts Reference**
+
+---
+
+👉 **Launch HiFRAM Web App:** [https://hifram-app.web.app/](https://hifram-app.web.app/)
