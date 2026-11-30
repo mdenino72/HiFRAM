@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="assets/hifram-logo.svg" alt="HiFRAM — Hierarchical Functional Resonance Modeler" width="320" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hifram-logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/hifram-logo.svg" />
+    <img src="assets/hifram-logo.svg" alt="HiFRAM — Hierarchical Functional Resonance Modeler" width="320" />
+  </picture>
 </p>
 
 <h1 align="center">HiFRAM — Hierarchical Functional Resonance Modeler</h1>
