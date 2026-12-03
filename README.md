@@ -9,21 +9,21 @@
 <h1 align="center">HiFRAM — Hierarchical Functional Resonance Modeler</h1>
 
 <p align="center">
-  <strong>Version 0.9.1</strong> · Multi-level Hierarchical &amp; Multi-Agent FRAM Modeling, Validation, and Simulation Platform
+  <strong>Version 0.9.2</strong> · Multi-level Hierarchical &amp; Multi-Agent FRAM Modeling, Validation, and Simulation Platform
 </p>
 
 <p align="center">
   <a href="https://hifram-app.web.app/">
     <img src="https://img.shields.io/badge/Launch%20App-hifram--app.web.app-f5a623?style=for-the-badge&logo=firebase&logoColor=white" alt="Launch HiFRAM Web App" />
   </a>
-  <a href="https://hifram-app.web.app/help.html">
+  <a href="https://mdenino72.github.io/HiFRAM/">
     <img src="https://img.shields.io/badge/User%20Manual-Online%20Docs-0284c7?style=for-the-badge" alt="Online User Manual" />
   </a>
-  <a href="docs/HiFRAM_User_Manual_v0.9.1.pdf">
-    <img src="https://img.shields.io/badge/User%20Manual-PDF%20(v0.9.1)-dc2626?style=for-the-badge" alt="User Manual PDF" />
+  <a href="docs/HiFRAM_User_Manual_v0.9.2.pdf">
+    <img src="https://img.shields.io/badge/User%20Manual-PDF%20(v0.9.2)-dc2626?style=for-the-badge" alt="User Manual PDF" />
   </a>
-  <a href="release-notes/v0.9.1.md">
-    <img src="https://img.shields.io/badge/Release-v0.9.1-16a34a?style=for-the-badge" alt="Release v0.9.1" />
+  <a href="release-notes/v0.9.2.md">
+    <img src="https://img.shields.io/badge/Release-v0.9.2-16a34a?style=for-the-badge" alt="Release v0.9.2" />
   </a>
 </p>
 
@@ -43,9 +43,9 @@ Access **HiFRAM** directly in your browser (no local installation required):
 
 **HiFRAM** (*Hierarchical Functional Resonance Modeler*) is a web-based modeling, validation, layout, and discrete-cycle simulation platform built on the **Functional Resonance Analysis Method (FRAM)** and compatible with the **FMI (FRAM Model Interpreter) Basic+ V3** specification.
 
-Built around an interactive SVG canvas, HiFRAM preserves full bidirectional compatibility with classic FRAM `.xfmv` models (FRAM Model Visualiser) while introducing multi-level functional hierarchies, 3-tier object-oriented ES6 scripting (`Model → Container → Leaf`), dynamic leaf and container agent populations with per-instance state isolation and FIFO queues, hierarchical CSV lookup tables, live external API/WebSocket data connectors, an interactive script debugger, and a multimodal AI modeling assistant.
+Built around an interactive SVG canvas, HiFRAM preserves full bidirectional compatibility with classic FRAM `.xfmv` models (FRAM Model Visualiser) while introducing multi-level functional hierarchies, 3-tier object-oriented ES6 scripting (`Model → Container → Leaf`), dynamic leaf and container agent populations with per-instance state isolation, FIFO queues and configurable signal persistence (`Persistent (∞)` / `Consume`), hierarchical CSV lookup tables, live external API/WebSocket data connectors, a dockable/pop-out multi-monitor script debugger, and a multimodal AI modeling assistant.
 
-Models can be imported and exported in native `.hifram` (JSON) and `.xfmv` (XML) formats, as well as CSV tables, vector/raster diagrams (`SVG`, `PNG`, `JPEG`), and structured technical specification reports (`HTML`, `Markdown`).
+Models can be imported and exported in native `.hifram` (JSON) and `.xfmv` (XML) formats via the unified **Export Model Modal** (custom file name, full or partial scope, folder picker / *Save As…*), as well as CSV tables, vector/raster diagrams (`SVG`, `PNG`, `JPEG`), and structured technical specification reports (`HTML`, `Markdown`).
 
 ---
 
@@ -53,19 +53,19 @@ Models can be imported and exported in native `.hifram` (JSON) and `.xfmv` (XML)
 
 | Path | Description |
 | :--- | :--- |
-| [`README.md`](README.md) | Overview of HiFRAM v0.9.1, key capabilities, video tutorials, and quick-start links. |
-| [`docs/`](docs/) | Complete English User Manual in both **PDF** ([`HiFRAM_User_Manual_v0.9.1.pdf`](docs/HiFRAM_User_Manual_v0.9.1.pdf)) and **navigable HTML** ([`docs/index.html`](docs/index.html)) formats, plus direct link to the live manual. |
+| [`README.md`](README.md) | Overview of HiFRAM v0.9.2, key capabilities, video tutorials, and quick-start links. |
+| [`docs/`](docs/) | Complete English User Manual in both **PDF** ([`HiFRAM_User_Manual_v0.9.2.pdf`](docs/HiFRAM_User_Manual_v0.9.2.pdf)) and **navigable HTML** ([`docs/index.html`](docs/index.html), live on [GitHub Pages](https://mdenino72.github.io/HiFRAM/)), plus direct link to the hosted app manual. |
 | [`examples/`](examples/) | Ready-to-open HiFRAM &amp; FRAM example models ([`01_ShipMooring_rev_20.hifram`](examples/01_ShipMooring_rev_20.hifram), [`F1Pit_Stop_WAD_231_HiFRAM_Hierarchy.xfmv`](examples/F1Pit_Stop_WAD_231_HiFRAM_Hierarchy.xfmv)). |
-| [`release-notes/`](release-notes/) | Detailed release notes for official releases ([`v0.9.1`](release-notes/v0.9.1.md), [`v0.9.0`](release-notes/v0.9.0.md)). |
+| [`release-notes/`](release-notes/) | Detailed release notes for official releases ([`v0.9.2`](release-notes/v0.9.2.md), [`v0.9.1`](release-notes/v0.9.1.md), [`v0.9.0`](release-notes/v0.9.0.md)). |
 
 ---
 
-## Key Features & Architecture (v0.9.1)
+## Key Features & Architecture (v0.9.2)
 
-### 1. Multi-Level Hierarchy, Isolated Agent Populations, FIFO Queues & 3-Tier OOP Inheritance
+### 1. Multi-Level Hierarchy, Isolated Agent Populations, Signal Persistence & 3-Tier OOP Inheritance
 - **Global Model Tier (`__model__`)**: Extend `HexFunction` at the model level (`class Model extends HexFunction`) to declare singleton shared attributes (accessible live across all functions without prefixes and preserved across population spawns) and shared helper methods inherited down the prototype chain.
 - **Container Functions (Subsystems) & Container Populations**: Group nested sub-models cleanly (double-click to create child functions inside a container; `Ctrl + Double-Click` to drill into a dedicated sub-model view). Couplings route automatically across container boundaries (`Parent [X] → Child [X]` for `I, P, R, C, T`, and `Child [O] → Parent [O]`). Container populations maintain 1-to-1 bound child instances with isolated internal connection/port/queue state (`_connState`), interactive canvas (`◀` / `▶` / `Last`) and Inspector instance selectors, and declarative initialization via `this.SpawnPayload` / `this.SpawnPayloads`.
-- **FIFO Input Queues (`componentQueues`)**: Incoming couplings maintain per-port FIFO queues keyed by source instance identity so concurrent signals from multiple agent instances are served sequentially without overwriting (`inputs.getSourceInstance()`, `inputs.getSourceInstances()`, `return { broadcast: true }`).
+- **Configurable Signal Persistence (`Persistent (∞)` vs. `Consume`) & FIFO Queues**: Configure on any incoming coupling (`I, P, R, C, T`) whether signals are **Consumable** (default FRAM behavior — consumed upon firing) or **Persistent (`∞`)** (retained permanently across subsequent cycles until cleared) directly from the Coupling Inspector's *Signal Persistence* card or one-click Port Inspector pills, with automatic inheritance across container boundaries. Incoming couplings also maintain per-port FIFO queues (`componentQueues`) keyed by source instance identity (`inputs.getSourceInstance()`, `inputs.getSourceInstances()`, `return { broadcast: true }`).
 - **Four-Stage Hexagon Lifecycle (`onCreate → onStart → onUpdate → onDestroy`)**: Deterministic lifecycle hooks for leaf functions, containers, populations, and the global model, seamlessly bridging classic FMI Basic+ V3 equations and modern ES6 JavaScript classes.
 
 ### 2. Model-Wide Styling, Per-Node Multipliers & 4-Pass `Tidy` Layout Engine
@@ -77,12 +77,13 @@ Models can be imported and exported in native `.hifram` (JSON) and `.xfmv` (XML)
 - **3-Tier CSV Lookup**: Attach spreadsheet CSV tables to individual leaf functions, containers (`Shared Data`), or the global model (`Global Data`), and query them via `lookup(row, col)` / `xref(row, col)` (automatic fallback `Leaf → Container → Model`) or explicitly via `modelLookup(row, col)`.
 - **Live External Connectors (`api(sourceName, path)`)**: Connect `HTTP / REST (GET)` and `WebSocket (ws/wss)` feeds returning `JSON` or `CSV` at the leaf, container, or model level with `onActivation`, `live`, or `onExit` sampling modes, interactive Path Explorer (`🔌 Test / Fetch Now`), and local-only API key storage in browser `localStorage` (never exported into model files).
 
-### 4. Interactive ES6 Script Debugger, Code Folding, Breakpoints & Live Telemetry
-- **IDE-Grade Script Debugger (`🐞` / `D`)**: Floating or dockable editor with syntax highlighting, **Code Folding** (`▾` / `▸` in gutter, inline pills `⋯ } (N lines)`, **`⊟ Fold All`** `Alt+Shift+[`, **`⊞ Expand All`** `Alt+Shift+]`), automatic **occurrence highlighting** with match counter, context-aware IntelliSense (inherited attributes/methods, CSV keys/columns, `api()` JSON/CSV paths), clickable **line breakpoints** (including on `Model (Global)`), isolated test runs (`▶ Debug / Test Run`) with custom `Test Inputs ⚙`, and filterable execution logs.
+### 4. Pop-Out Multi-Monitor ES6 Script Debugger, Code Folding, Breakpoints & Live Telemetry
+- **Floating, Dockable & External Pop-Out Debugger (`🐞` / `D` / `↗`)**: Detach the entire Script Debugger into a standalone external browser window for multi-monitor workflows (with automatic window geometry persistence and seamless **Dock back** preserving unsaved edits, breakpoints, and watches).
+- **IDE-Grade Editor**: Syntax highlighting, dedicated script **Undo / Redo** (`↶` / `↷`), **Code Folding** (`▾` / `▸` in gutter, inline pills `⋯ } (N lines)`, **`⊟ Fold All`** `Alt+Shift+[`, **`⊞ Expand All`** `Alt+Shift+]`), automatic **occurrence highlighting** with match counter, context-aware IntelliSense (inherited attributes/methods, CSV keys/columns, `api()` JSON/CSV paths), clickable **line breakpoints** (including on `Model (Global)`), isolated test runs (`▶ Debug / Test Run`) with custom `Test Inputs ⚙`, and filterable execution logs.
 - **Grouped Live Variables Panel**: Group watched variables by hexagon/node and inspect values across **all instances**, the **latest instance**, or any **specific population instance**, with drag-and-drop ordering and resizable columns.
 
 ### 5. Multimodal HiFRAM AI Assistant (Projects & Sessions)
-- Organize conversations into multiple **Projects** and **Chat Sessions**, with portable `.hifram-project.json` and `.hifram-chat.json` import/export.
+- Organize conversations into multiple **Projects** and **Chat Sessions**, with portable `.hifram-project.json` and `.hifram-chat.json` import/export and rich Markdown response rendering (headings, lists, syntax blocks with one-click copy).
 - **Multimodal Attachments (`📎`, Drag &amp; Drop, Paste)**: Upload **PDF (`.pdf`)**, **Word (`.docx`)**, text/model files (`.txt, .md, .csv, .json, .xml, .xfmv, .hifram`), and **images (`.png, .jpg, .webp, .gif, .bmp`)** directly into chats with **OpenAI**, **Anthropic Claude**, **Google Gemini**, or OpenAI-compatible endpoints to generate models, apply Undo/Redo-safe canvas action plans, and author `HexFunction` scripts.
 
 ---
@@ -115,7 +116,7 @@ Watch the narrated English video series demonstrating how HiFRAM extends classic
 
 - **Live Online User Manual (App Hosting)**: [https://hifram-app.web.app/help.html](https://hifram-app.web.app/help.html)
 - **Navigable Online User Manual (GitHub Pages)**: [https://mdenino72.github.io/HiFRAM/](https://mdenino72.github.io/HiFRAM/) ([`docs/index.html`](docs/index.html))
-- **PDF User Manual (v0.9.1)**: [`docs/HiFRAM_User_Manual_v0.9.1.pdf`](docs/HiFRAM_User_Manual_v0.9.1.pdf)
+- **PDF User Manual (v0.9.2)**: [`docs/HiFRAM_User_Manual_v0.9.2.pdf`](docs/HiFRAM_User_Manual_v0.9.2.pdf)
 - **In-App Help Center**: Press `?` or `F1` anywhere inside HiFRAM.
 
 ---
@@ -124,6 +125,7 @@ Watch the narrated English video series demonstrating how HiFRAM extends classic
 
 | Version | Date | Highlights | Notes |
 | :--- | :--- | :--- | :--- |
+| **v0.9.2** | December 2026 | Configurable **Signal Persistence** (`Persistent (∞)` vs. `Consume`) on all incoming couplings with container inheritance, **Pop-Out external Script Debugger window (`↗`)** for multi-monitor workflows, debugger script Undo/Redo (`↶` / `↷`), unified **Export Model Modal** (`.hifram` / `.xfmv`), rich Markdown rendering in AI Chat, and **Report Issue** submission bug fix. | [`release-notes/v0.9.2.md`](release-notes/v0.9.2.md) |
 | **v0.9.1** | November 2026 | Four-stage lifecycle (`onCreate`, `onStart`, `onUpdate`, `onDestroy`), isolated container population `_connState`, FIFO port queues, grouped/per-instance variable watches, `ModelStyle` &amp; multi-selection batch editing, 4-pass `Tidy` rewrite, Code Folding &amp; occurrence highlighting, multimodal AI Projects/Sessions. | [`release-notes/v0.9.1.md`](release-notes/v0.9.1.md) |
 | **v0.9.0** | November 2026 | 3-tier OOP inheritance (`Model → Container → Leaf`), Global Model Base (`__model__`), live external `Source Data` connectors (`api()`), 3-tier CSV lookup, AI Modeling Assistant, Function Images, standalone English User Manual &amp; in-app Help Center, SVG/PNG/JPEG &amp; HTML/Markdown technical reports. | [`release-notes/v0.9.0.md`](release-notes/v0.9.0.md) |
 

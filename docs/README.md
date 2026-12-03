@@ -1,13 +1,13 @@
-# HiFRAM Documentation (v0.9.1)
+# HiFRAM Documentation (v0.9.2)
 
-This folder contains the complete English User Manual for **HiFRAM (Hierarchical Functional Resonance Modeler) v0.9.1** in both **printable PDF** and **standalone navigable HTML** formats.
+This folder contains the complete English User Manual for **HiFRAM (Hierarchical Functional Resonance Modeler) v0.9.2** in both **printable PDF** and **standalone navigable HTML** formats.
 
 ## Available Formats
 
 | Format | Location / Link | Description |
 | :--- | :--- | :--- |
 | **Live Online Manual (Hosted)** | [https://hifram-app.web.app/help.html](https://hifram-app.web.app/help.html) | Always-current interactive online manual hosted alongside the HiFRAM web application. |
-| **User Manual (PDF)** | [`HiFRAM_User_Manual_v0.9.1.pdf`](HiFRAM_User_Manual_v0.9.1.pdf) | Print-ready, offline PDF edition of the complete v0.9.1 manual. |
+| **User Manual (PDF)** | [`HiFRAM_User_Manual_v0.9.2.pdf`](HiFRAM_User_Manual_v0.9.2.pdf) | Print-ready, offline PDF edition of the complete v0.9.2 manual. |
 | **Navigable HTML Manual (GitHub Pages)** | [https://mdenino72.github.io/HiFRAM/](https://mdenino72.github.io/HiFRAM/) ([`index.html`](index.html)) | Standalone searchable English HTML manual with sticky Table of Contents, scroll-spy, keyboard search (`/` or `Ctrl+K`), and direct links to [HiFRAM](https://hifram-app.web.app/) and the YouTube video series. |
 
 ### GitHub Pages Publishing
@@ -25,15 +25,15 @@ Because [`index.html`](index.html) is placed inside the `docs/` folder, GitHub P
 3. **Quick-Start Workflow in 4 Steps**
 4. **Workspace &amp; Interface Layout**
 5. **FRAM Functions, The 6 Aspects, ModelStyle &amp; Function Images**
-6. **Couplings, Extra Sub-Ports, Multi-Edge Selection &amp; 4-Pass Tidy Layout**
+6. **Couplings, Extra Sub-Ports, Signal Persistence (`∞` / `Consume`), Multi-Edge Selection &amp; 4-Pass Tidy Layout**
 7. **Multi-Level Hierarchy &amp; 3-Tier OOP Inheritance (`Model → Container → Leaf`)**
 8. **Populations &amp; Multi-Agent Dynamics**
 9. **Live Structural Validation Rules &amp; Click-to-Zoom**
 10. **FMI Simulation Engine, Firing Rules, FIFO Queues &amp; Live Variables**
 11. **ES6 Behavioral Scripting, Hexagon Lifecycle (`onCreate → onStart → onUpdate → onDestroy`) &amp; Runtime API**
 12. **Hierarchical CSV Lookup Tables &amp; External Live Data Sources (`api()`)**
-13. **Floating / Dockable Script Debugger, Code Folding &amp; Breakpoints**
-14. **File Import, Export, Diagrams &amp; Technical Reports**
+13. **Floating, Dockable &amp; Pop-Out Script Debugger (`↗`), Undo/Redo, Code Folding &amp; Breakpoints**
+14. **File Import, Export Model Modal (`.hifram` / `.xfmv`), Diagrams &amp; Technical Reports**
 15. **AI Modeling Assistant (Projects &amp; Sessions), Cloud Storage &amp; Issue Reporter**
 16. **Complete Keyboard &amp; Mouse Shortcuts Reference**
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HiFRAM — Online Help &amp; Complete User Manual (v0.9.1)</title>
+  <title>HiFRAM — Online Help &amp; Complete User Manual (v0.9.2)</title>
   <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -749,7 +749,7 @@
       <div>
         <div class="brand-title">
           <span>HiFRAM Online Help</span>
-          <span class="brand-badge">v0.9.1</span>
+          <span class="brand-badge">v0.9.2</span>
         </div>
         <span class="brand-sub">Hierarchical Functional Resonance Modeler · Complete User Manual</span>
       </div>
@@ -768,7 +768,7 @@
       <button type="button" class="btn-action" onclick="window.print()" title="Print or Save Manual as PDF">
         <span>🖨️</span> Print / PDF
       </button>
-      <a href="HiFRAM_User_Manual_v0.9.1.pdf" class="btn-action" title="Download PDF User Manual" download><span>📄</span> Download PDF</a>
+      <a href="HiFRAM_User_Manual_v0.9.2.pdf" class="btn-action" title="Download PDF User Manual" download><span>📄</span> Download PDF</a>
       <a href="https://hifram-app.web.app/" target="_blank" rel="noopener" class="btn-action primary" id="btnBackToApp"><span>🚀</span> Launch HiFRAM ↗</a>
     </div>
   </header>
@@ -818,7 +818,7 @@
           <span>HiFRAM — Hierarchical Functional Resonance Modeler</span>
         </h1>
         <p>
-          Welcome to the official reference guide for <strong>HiFRAM v0.9.1</strong> (live web application: <a href="https://hifram-app.web.app/" target="_blank" rel="noopener">https://hifram-app.web.app/</a>). HiFRAM is a visual modeling, structural analysis, and discrete-cycle co-simulation environment for complex socio-technical systems based on Erik Hollnagel’s <strong>FRAM (Functional Resonance Analysis Method)</strong>, extended with <strong>multi-level hierarchy</strong>, <strong>Agent-Based Modeling (ABM) populations with per-instance isolation &amp; FIFO input queues</strong>, <strong>3-tier ES6 object-oriented scripting (Model → Container → Leaf)</strong>, <strong>hierarchical CSV &amp; live HTTP/WebSocket data sources</strong>, and full bidirectional compatibility with the <strong>FRAM Model Visualiser (<code>.xfmv</code>)</strong> and <strong>FMI (FRAM Model Interpreter) Basic+ V3</strong>.
+          Welcome to the official reference guide for <strong>HiFRAM v0.9.2</strong> (live web application: <a href="https://hifram-app.web.app/" target="_blank" rel="noopener">https://hifram-app.web.app/</a>). HiFRAM is a visual modeling, structural analysis, and discrete-cycle co-simulation environment for complex socio-technical systems based on Erik Hollnagel’s <strong>FRAM (Functional Resonance Analysis Method)</strong>, extended with <strong>multi-level hierarchy</strong>, <strong>Agent-Based Modeling (ABM) populations with per-instance isolation &amp; FIFO input queues</strong>, <strong>3-tier ES6 object-oriented scripting (Model → Container → Leaf)</strong>, <strong>hierarchical CSV &amp; live HTTP/WebSocket data sources</strong>, and full bidirectional compatibility with the <strong>FRAM Model Visualiser (<code>.xfmv</code>)</strong> and <strong>FMI (FRAM Model Interpreter) Basic+ V3</strong>.
         </p>
         <div class="hero-meta-bar">
           <span><strong>Author:</strong> Maurizio De Nino</span>
@@ -987,8 +987,8 @@
                       <br>• <code>Behavior &amp; Data</code> tab: Global <strong><code>HexFunction</code> Extension (<code>__model__</code>)</strong> script, <strong>Global Data (CSV)</strong> table, model-wide <strong>Source Data</strong> (HTTP/WebSocket APIs), and live <strong>Global Variables</strong> table (with draggable column dividers).
                       <br>• <code>Style</code> tab: Model-wide <strong>Canvas &amp; Grid</strong> colours (with Eyedropper &amp; swatches), base <strong>Hexagon</strong> dimensions (<code>px</code>), border thickness (<code>px</code>), internal/external font sizes (<code>px</code>), and base <strong>Connections &amp; Arrows</strong> thickness and text size (<code>px</code>).</li>
                     <li><strong>Single Function selected (Name, Description &amp; 4 Tabs):</strong> <code>Name</code> and <code>Description</code> are always visible at the top across all 4 tabs: <code>Aspects</code> (6 aspect ports &amp; clickable port warnings), <code>Behavior &amp; Data</code> (for Leaves: <code>profileFn</code> schedule with <kbd>↑</kbd>/<kbd>↓</kbd> stepping &amp; format validation, ES6 Script, Attached CSV, Source Data; for Containers: <code>HexFunction Extension</code>, <code>Shared Data (CSV)</code>, <code>Source Data</code>, and live/preview <strong>Shared Variables</strong> table), <code>Population</code> (with interactive instance pin chips <code>Last, #1, #2...</code>), and <code>Style</code> (border colour, relative <code>×</code> scale multipliers for dimensions, borders, fonts &amp; couplings, and Function Image).</li>
-                    <li><strong>Port selected:</strong> Port type badge, <code>Enable for Check</code> toggle (unchecked ports render dashed on the canvas), and Incoming/Outgoing couplings list.</li>
-                    <li><strong>Coupling(s) selected (Single or Multi-Edge):</strong> Label editor, custom colour picker/eyedropper, per-coupling <code>Connections / Arrows / Text Scale (×)</code> multipliers, clickable validation alert, and delete button (<kbd>Ctrl</kbd>+Click to multi-select couplings; <kbd>Shift</kbd>+Click to select all couplings with the same label).</li>
+                    <li><strong>Port selected:</strong> Port type badge, <code>Enable for Check</code> toggle (unchecked ports render dashed on the canvas), and Incoming/Outgoing couplings list with one-click <code>Consume</code> / <code>∞</code> (Persistent) signal persistence pills.</li>
+                    <li><strong>Coupling(s) selected (Single or Multi-Edge):</strong> Label editor, <strong>Signal Persistence</strong> card (<code>Default (FRAM)</code>, <code>Persistent (∞)</code>, or <code>Consume</code> per signal or in batch across all incoming couplings), custom colour picker/eyedropper, per-coupling <code>Connections / Arrows / Text Scale (×)</code> multipliers, clickable validation alert, and delete button (<kbd>Ctrl</kbd>+Click to multi-select couplings; <kbd>Shift</kbd>+Click to select all couplings with the same label).</li>
                     <li><strong>Multiple Functions selected (<code>Multiple Selection</code>):</strong> Full batch editing across all selected hexagons — border colour &amp; eyedropper, all style scale multipliers (<code>×</code>), batch <strong>Function Image</strong> &amp; opacity, batch <strong>Population</strong> settings, batch <strong>Source Data</strong>, and batch delete.</li>
                   </ul>
                 </td>
@@ -1086,6 +1086,10 @@
             <h4>✨ 4-Pass Tidy / Auto-Arrange Layout Optimizer</h4>
             <p>Click the <strong>Tidy</strong> button in the top-right canvas widget to run the 4-pass FRAM layout optimizer (topological aspect layering, crossing minimization &amp; Bézier corridor routing around intermediate hexagons, spring refinement, and container sizing). If hexagons are selected, Tidy rearranges <strong>only the selected functions</strong> (and their internal sub-models); if nothing is selected, it optimizes the <strong>entire model</strong> bottom-up with a live progress bar.</p>
           </div>
+        </div>
+
+        <div class="callout tip">
+          <strong>Signal Persistence on All Incoming Couplings (<code>Persistent (∞)</code> vs. <code>Consume</code>):</strong> By default in FRAM, every incoming signal on <span class="asp-pill asp-I">I</span>, <span class="asp-pill asp-P">P</span>, <span class="asp-pill asp-R">R</span>, <span class="asp-pill asp-C">C</span>, and <span class="asp-pill asp-T">T</span> is <strong>Consumable</strong> (consumed when the target function fires). Select any coupling (or multi-select couplings) and use the <strong>Signal Persistence</strong> card in the Inspector—or click the <code>Consume</code> / <code>∞</code> pill next to any incoming signal in the <strong>Port Inspector</strong>—to mark individual signals or whole couplings as <strong>Persistent (∞)</strong> (permanent across subsequent cycles until cleared) or <strong>Consume</strong>. Overrides set on a container boundary coupling are automatically inherited by internal leaf couplings carrying the same signal.
         </div>
       </section>
 
@@ -1238,7 +1242,7 @@
         </div>
 
         <div class="callout tip">
-          <strong>Port Inspector — "Enable for Check" Toggle:</strong> Click any <span class="asp-pill asp-P">P</span>, <span class="asp-pill asp-R">R</span>, <span class="asp-pill asp-C">C</span>, or <span class="asp-pill asp-T">T</span> port circle on a hexagon to open the <strong>Port Inspector</strong>. Unchecking <strong>Enable for Check</strong> draws that port circle with a <strong>dashed border</strong> on the canvas and makes it non-blocking: the function can fire via its <span class="asp-pill asp-I">I</span> port even if that auxiliary aspect has not fired yet.
+          <strong>Port Inspector — "Enable for Check" &amp; Signal Persistence (<code>∞</code> / <code>Consume</code>):</strong> Click any <span class="asp-pill asp-P">P</span>, <span class="asp-pill asp-R">R</span>, <span class="asp-pill asp-C">C</span>, or <span class="asp-pill asp-T">T</span> port circle on a hexagon to open the <strong>Port Inspector</strong>. Unchecking <strong>Enable for Check</strong> draws that port circle with a <strong>dashed border</strong> on the canvas and makes it non-blocking: the function can fire via its <span class="asp-pill asp-I">I</span> port even if that auxiliary aspect has not fired yet. For any incoming coupling (<code>I, P, R, C, T</code>), you can also toggle each signal between <strong>Consume</strong> (FRAM default — consumed upon firing) and <strong>Persistent (∞)</strong> (retained permanently across cycles after arrival) directly from the Port Inspector pill or the Coupling Inspector’s <em>Signal Persistence</em> card.
         </div>
 
         <h3>Playbar Controls, FIFO Token Queues, Live Variables &amp; FMI Log</h3>
@@ -1945,14 +1949,18 @@ this.arrivals = max(0, rnormi(25, 4));</code></pre></td>
       <!-- 12. SCRIPT DEBUGGER & BREAKPOINTS -->
       <section class="doc-section" id="sec-debugger">
         <div class="section-eyebrow">Section 12</div>
-        <h2>Floating / Dockable Script Debugger (<kbd>🐞</kbd> / <kbd>D</kbd>), Code Folding &amp; Breakpoints</h2>
+        <h2>Floating, Dockable &amp; Pop-Out Script Debugger (<kbd>🐞</kbd> / <kbd>D</kbd>), Code Folding &amp; Breakpoints</h2>
         <p>
           Press <kbd>D</kbd> or click <strong>🐞</strong> in the playbar (or <strong>Open Script &amp; Debugger</strong> in the Function or Model Inspector) to launch the interactive development environment for any Leaf, Container, or the <strong>Global Model Base (<code>__model__</code>)</strong> (pressing <kbd>D</kbd> with no node selected opens <code>Model (Global)</code> automatically):
         </p>
         <div class="card-grid">
           <div class="info-card">
-            <h4>💻 ES6 Code Editor, Code Folding &amp; Occurrence Highlighting</h4>
-            <p>Features syntax highlighting, line numbers, error diagnostics, target selector (including <code>Model (Global)</code>), and real-time <strong>IntelliSense autocomplete</strong>. Click the gutter arrows (<code>▾</code> / <code>▸</code>), the inline <code>⋯ } (N lines)</code> pills, or the header buttons <strong><code>⊟ Fold All</code></strong> (<kbd>Alt+Shift+[</kbd>) and <strong><code>⊞ Expand All</code></strong> (<kbd>Alt+Shift+]</kbd>) to fold/unfold classes, methods, control blocks, arrays, and multi-line comments. Selecting or double-clicking any identifier highlights all whole-word occurrences across the script and displays a live match counter badge in the header (<kbd>Esc</kbd> to clear).</p>
+            <h4>💻 ES6 Code Editor, Undo/Redo, Code Folding &amp; Occurrence Highlighting</h4>
+            <p>Features syntax highlighting, line numbers, error diagnostics, script <strong>Undo / Redo</strong> (<code>↶</code> / <code>↷</code>, <kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd>), target selector (including <code>Model (Global)</code>), and real-time <strong>IntelliSense autocomplete</strong>. Click the gutter arrows (<code>▾</code> / <code>▸</code>), the inline <code>⋯ } (N lines)</code> pills, or the header buttons <strong><code>⊟ Fold All</code></strong> (<kbd>Alt+Shift+[</kbd>) and <strong><code>⊞ Expand All</code></strong> (<kbd>Alt+Shift+]</kbd>) to fold/unfold classes, methods, control blocks, arrays, and multi-line comments. Selecting or double-clicking any identifier highlights all whole-word occurrences across the script and displays a live match counter badge in the header (<kbd>Esc</kbd> to clear).</p>
+          </div>
+          <div class="info-card">
+            <h4>🪟 External Pop-Out Window (<code>↗</code> · Multi-Monitor Support)</h4>
+            <p>Click the <strong><code>↗</code> Pop out</strong> button in the debugger titlebar to detach the entire Script Debugger into a standalone external browser window that you can move to a second monitor alongside the main canvas. Window position and size are automatically saved and restored across sessions; closing the external window (or clicking <strong>Dock back</strong>) seamlessly reattaches the debugger inside HiFRAM with all unsaved edits, breakpoints, and watches preserved.</p>
           </div>
           <div class="info-card">
             <h4>🔴 Gutter Line Breakpoints &amp; Isolated Test Run</h4>
@@ -1989,14 +1997,14 @@ this.arrivals = max(0, rnormi(25, 4));</code></pre></td>
                 <td>Imports native HiFRAM JSON or FRAM Model Visualiser XML files (including FMI Basic+ V3 metadata equations, macros, data tables, data sources, and model/node styles) with a live <strong>Loading Progress Overlay</strong>. Offers the choice to <strong>Open as New Model</strong> or <strong>Add to Current Model (Merge)</strong>, and saves to the <strong>Recent Files</strong> menu.</td>
               </tr>
               <tr>
-                <td><strong>Export HiFRAM (.hifram / JSON)</strong></td>
+                <td><strong>Export HiFRAM (.hifram / JSON)...</strong></td>
                 <td><code>.hifram</code></td>
-                <td>Saves the complete model including hierarchy, populations, Leaf/Container/Model <code>HexFunction</code> scripts, breakpoints, local/container/global CSV tables, Data Sources, watched variables, function images, and full Model/Node/Edge style configurations (<code>modelStyle</code>).</td>
+                <td>Opens the <strong>Export Model Modal</strong> to choose a custom file name, export scope (<em>Entire model</em> or <em>Selected part only</em>), and optional destination folder or system <em>Save As…</em> dialog. Saves the complete model including hierarchy, populations, coupling signal persistence modes, Leaf/Container/Model <code>HexFunction</code> scripts, breakpoints, local/container/global CSV tables, Data Sources, watched variables, function images, and full Model/Node/Edge style configurations (<code>modelStyle</code>).</td>
               </tr>
               <tr>
-                <td><strong>Export xFMV (FRAM Model Visualiser)</strong></td>
+                <td><strong>Export xFMV (FRAM Model Visualiser)...</strong></td>
                 <td><code>.xfmv</code></td>
-                <td>Exports a standard XML file compatible with the FRAM Model Visualiser and FMI interpreter, with full round-trip preservation of <code>&lt;ModelScript&gt;</code>, <code>&lt;ModelBreakpoints&gt;</code>, <code>&lt;ModelStyle&gt;</code>, per-node/edge <code>&lt;Style&gt;</code>, <code>&lt;DataTables&gt;</code>, <code>&lt;DataSources&gt;</code>, <code>&lt;DataUses&gt;</code>, and <code>&lt;Macros&gt;</code>.</td>
+                <td>Opens the <strong>Export Model Modal</strong> (custom file name, scope, folder picker / <em>Save As…</em>) and exports a standard XML file compatible with the FRAM Model Visualiser and FMI interpreter, with full round-trip preservation of <code>&lt;ModelScript&gt;</code>, <code>&lt;ModelBreakpoints&gt;</code>, <code>&lt;ModelStyle&gt;</code>, per-node/edge <code>&lt;Style&gt;</code>, <code>&lt;DataTables&gt;</code>, <code>&lt;DataSources&gt;</code>, <code>&lt;DataUses&gt;</code>, and <code>&lt;Macros&gt;</code>.</td>
               </tr>
               <tr>
                 <td><strong>Export CSV</strong></td>
