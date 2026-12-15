@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HiFRAM — Online Help &amp; Complete User Manual (v0.9.2)</title>
+  <title>HiFRAM — Online Help &amp; Complete User Manual (v0.9.3)</title>
   <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -749,7 +749,7 @@
       <div>
         <div class="brand-title">
           <span>HiFRAM Online Help</span>
-          <span class="brand-badge">v0.9.2</span>
+          <span class="brand-badge">v0.9.3</span>
         </div>
         <span class="brand-sub">Hierarchical Functional Resonance Modeler · Complete User Manual</span>
       </div>
@@ -762,13 +762,16 @@
     </div>
 
     <div class="header-actions">
+      <a href="#sec-tutorials" class="btn-action" title="Jump to Interactive Guided Tutorials">
+        <span>🎓</span> Guided Tutorials (4)
+      </a>
       <a href="#sec-videos" class="btn-action" title="Jump to Video Tutorials Series">
         <span>🎬</span> Video Tutorials (4)
       </a>
       <button type="button" class="btn-action" onclick="window.print()" title="Print or Save Manual as PDF">
         <span>🖨️</span> Print / PDF
       </button>
-      <a href="HiFRAM_User_Manual_v0.9.2.pdf" class="btn-action" title="Download PDF User Manual" download><span>📄</span> Download PDF</a>
+      <a href="HiFRAM_User_Manual_v0.9.3.pdf" class="btn-action" title="Download PDF User Manual" download><span>📄</span> Download PDF</a>
       <a href="https://hifram-app.web.app/" target="_blank" rel="noopener" class="btn-action primary" id="btnBackToApp"><span>🚀</span> Launch HiFRAM ↗</a>
     </div>
   </header>
@@ -779,6 +782,7 @@
       <div class="toc-group-title">Getting Started</div>
       <ul class="toc-list">
         <li><a href="#sec-overview" class="toc-link active"><span class="toc-num">01</span> Overview &amp; Architecture</a></li>
+        <li><a href="#sec-tutorials" class="toc-link"><span class="toc-num">🎓</span> Guided Tutorials</a></li>
         <li><a href="#sec-videos" class="toc-link"><span class="toc-num">🎬</span> Video Tutorials Series</a></li>
         <li><a href="#sec-quickstart" class="toc-link"><span class="toc-num">02</span> Quick-Start Workflow</a></li>
         <li><a href="#sec-workspace" class="toc-link"><span class="toc-num">03</span> Workspace &amp; Interface</a></li>
@@ -818,7 +822,7 @@
           <span>HiFRAM — Hierarchical Functional Resonance Modeler</span>
         </h1>
         <p>
-          Welcome to the official reference guide for <strong>HiFRAM v0.9.2</strong> (live web application: <a href="https://hifram-app.web.app/" target="_blank" rel="noopener">https://hifram-app.web.app/</a>). HiFRAM is a visual modeling, structural analysis, and discrete-cycle co-simulation environment for complex socio-technical systems based on Erik Hollnagel’s <strong>FRAM (Functional Resonance Analysis Method)</strong>, extended with <strong>multi-level hierarchy</strong>, <strong>Agent-Based Modeling (ABM) populations with per-instance isolation &amp; FIFO input queues</strong>, <strong>3-tier ES6 object-oriented scripting (Model → Container → Leaf)</strong>, <strong>hierarchical CSV &amp; live HTTP/WebSocket data sources</strong>, and full bidirectional compatibility with the <strong>FRAM Model Visualiser (<code>.xfmv</code>)</strong> and <strong>FMI (FRAM Model Interpreter) Basic+ V3</strong>.
+          Welcome to the official reference guide for <strong>HiFRAM v0.9.3</strong> (live web application: <a href="https://hifram-app.web.app/" target="_blank" rel="noopener">https://hifram-app.web.app/</a>). HiFRAM is a visual modeling, structural analysis, and discrete-cycle co-simulation environment for complex socio-technical systems based on Erik Hollnagel’s <strong>FRAM (Functional Resonance Analysis Method)</strong>, extended with <strong>multi-level hierarchy</strong>, <strong>Agent-Based Modeling (ABM) populations with per-instance isolation &amp; FIFO input queues</strong>, <strong>3-tier ES6 object-oriented scripting (Model → Container → Leaf)</strong>, <strong>hierarchical CSV &amp; live HTTP/WebSocket data sources</strong>, and full bidirectional compatibility with the <strong>FRAM Model Visualiser (<code>.xfmv</code>)</strong> and <strong>FMI (FRAM Model Interpreter) Basic+ V3</strong>.
         </p>
         <div class="hero-meta-bar">
           <span><strong>Author:</strong> Maurizio De Nino</span>
@@ -855,6 +859,42 @@
           <div class="info-card">
             <h4>⚡ FMI + ES6 Co-Simulation &amp; Live Data</h4>
             <p>Run step-by-step or continuous discrete-cycle simulations powered by FMI Basic+ V3 firing rules, ES6 <code>HexFunction</code> classes, gutter breakpoints, hierarchical CSV lookup tables (<code>lookup</code> / <code>modelLookup</code>), and live HTTP REST / WebSocket feeds (<code>api(source, path)</code>).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE GUIDED TUTORIALS -->
+      <section class="doc-section" id="sec-tutorials">
+        <div class="section-eyebrow">Interactive Guided Tutorials</div>
+        <h2>Interactive Guided Tutorials — Learn HiFRAM Step by Step</h2>
+        <p>
+          <strong>HiFRAM</strong> includes an in-app <strong>Interactive Guided Tutorials</strong> engine that teaches you how to build, script, validate, and simulate real-world Port, Traffic, and Logistics models directly on the live canvas. Launch the catalog at any time via the <strong>🎓 Tutorials</strong> button in the top header (which tracks your completion badge from <code>0/4</code> to <code>4/4</code>) or by clicking <strong>🎓 Start a Guided Tutorial</strong> on an empty canvas.
+        </p>
+
+        <div class="callout tip">
+          <strong>Two Learning Modes — Hands-On or Animated <code>⚡ Do it for me</code>:</strong> Every step shows a floating draggable <strong>Coachmark Card</strong> with a non-blocking <strong>Spotlight Ring</strong> highlighting the exact UI button, port, or panel to interact with, plus a live objective checkmark (<code>○</code> → <code>✓</code>). You can either perform each step yourself on the canvas or click <strong>⚡ Do it for me</strong> to watch an animated demo cursor, click ripples, and curved drag arrows execute the action step by step. Use <code>← Back</code> / <code>Next →</code>, <code>☰</code> to switch tracks, <code>_</code> to minimize, or <code>✕</code> to exit while keeping the generated model on your canvas. Completion progress is saved in your browser (with a <strong>Reset</strong> button in the catalog).
+        </div>
+
+        <div class="card-grid">
+          <div class="info-card">
+            <span class="video-badge">Track 1 · Beginner · ~5 min · 6 Steps</span>
+            <h4>⚓ FRAM Essentials: Harbour Vessel Mooring</h4>
+            <p>Build your first FRAM model from scratch: create and name functions both inline on the canvas and in the Inspector, wire couplings with named signals, add an extra lateral sub-port on Port <code>C</code>, run 4-pass <code>Tidy</code> &amp; <code>Fit to Screen</code>, and review the Model Overview &amp; Diagnostic Audit.</p>
+          </div>
+          <div class="info-card">
+            <span class="video-badge">Track 2 · Intermediate · ~6 min · 6 Steps</span>
+            <h4>🚦 Hierarchy &amp; Sub-Models: Urban Traffic Intersection</h4>
+            <p>Master HiFRAM’s hierarchical decomposition: create top-level traffic subsystems, decompose <code>Intersection Controller</code> into nested child functions, route cross-boundary hierarchical couplings automatically, drill into the sub-model (<kbd>Ctrl</kbd> + Double-Click), and return to Root via Breadcrumbs or the Model Hierarchy tree.</p>
+          </div>
+          <div class="info-card">
+            <span class="video-badge">Track 3 · Intermediate · ~8 min · 6 Steps</span>
+            <h4>📦 Scripts, Debugger &amp; Simulation: Smart Logistics</h4>
+            <p>Bring a logistics fulfillment pipeline to life: define a Global Model <code>HexFunction</code> extension (<code>__model__</code>), write ES6 behavioral lifecycle scripts on leaf functions, pin live properties in the <strong>Variables Panel</strong>, and step through discrete-cycle FMI simulation.</p>
+          </div>
+          <div class="info-card">
+            <span class="video-badge">Track 4 · Advanced · ~9 min · 6 Steps</span>
+            <h4>🚢 ABM Populations, CSV &amp; Reports: Port Terminal</h4>
+            <p>Harness HiFRAM’s Agent-Based Modeling engine: configure dynamic <strong>ABM Populations</strong> and coupling spawn triggers, attach a CSV tariff table queried via <code>lookup()</code>, watch multi-instance population variables as vessels spawn, inspect individual instances in the <strong>Script Debugger</strong>, and export the model &amp; technical report.</p>
           </div>
         </div>
       </section>
@@ -959,7 +999,7 @@
                 <td>Top bar</td>
                 <td>
                   <strong>Model Name &amp; Status Dot</strong> (green = saved/clean; pulsing amber = unsaved edits).<br>
-                  <strong>File Menu</strong> (New, Import, Recent Files, Export, Cloud Save/Open), <strong>+ New function</strong>, <strong>Undo / Redo</strong>, <strong>Expand Layer Buttons</strong> (<code>Root</code>, <code>Main</code>, <code>Application</code>), and right-side utilities: <strong>Help</strong> (<kbd>?</kbd> / <kbd>F1</kbd>), <strong>AI Chat</strong>, <strong>Report Issue</strong>, and <strong>User Account</strong>.
+                  <strong>File Menu</strong> (New, Import, Recent Files, Export, Cloud Save/Open), <strong>+ New function</strong>, <strong>Undo / Redo</strong>, <strong>Expand Layer Buttons</strong> (<code>Root</code>, <code>Main</code>, <code>Application</code>), and right-side utilities: <strong>Tutorials</strong> (<code>🎓</code> with <code>0/4</code>–<code>4/4</code> completion badge), <strong>Help</strong> (<kbd>?</kbd> / <kbd>F1</kbd>), <strong>AI Chat</strong>, <strong>Report Issue</strong>, and <strong>User Account</strong>.
                 </td>
               </tr>
               <tr>
@@ -1620,9 +1660,9 @@ return { O: this.qualityScore };</code></pre></td>
 return { O_main: 1, O_R1: false };</code></pre></td>
               </tr>
               <tr>
-                <td><code>return { SignalLabel: 1 }</code><br><code>this.Activate = "SigA | SigB"</code><br><code>return { O: 1, activeOutputs: ["SigA"] }</code></td>
-                <td>Selective Coupling Label Activation</td>
-                <td>Activates <strong>only</strong> the outgoing couplings whose text label matches the specified signal name(s), leaving all other outgoing couplings on <code>O</code> inactive:<br>• Return an object with matching signal label keys (without <code>O: 1</code>).<br>• Or set <code>this.Activate</code> to a pipe (<code>|</code>) or comma (<code>,</code>) separated list of labels before returning <code>{ O: 1 }</code>.<br>• Or pass an array of label strings in <code>activeOutputs</code> (or <code>signals</code>).</td>
+                <td><code>return { SignalLabel: 1 }</code><br><code>this.Activate = "SigA | SigB"</code><br><code>this.Activate = 0</code> / <code>false</code><br><code>return { O: 1, activeOutputs: ["SigA"] }</code></td>
+                <td>Selective Coupling Label Activation &amp; Suppression</td>
+                <td>Activates <strong>only</strong> the outgoing couplings whose text label matches the specified signal name(s), or suppresses/enables all outputs using standard FRAM <code>Activate</code> semantics:<br>• Return an object with matching signal label keys (without <code>O: 1</code>).<br>• Set <code>this.Activate</code> to a pipe (<code>|</code>) or comma (<code>,</code>) separated list of labels before returning <code>{ O: 1 }</code>.<br>• Set <code>this.Activate = 0</code> (or <code>false</code>, <code>"0"</code>, <code>"false"</code>, <code>[]</code>) to <strong>suppress all outgoing activations</strong>; set <code>1</code> / <code>true</code> to activate all outgoing couplings.<br>• Or pass an array of label strings in <code>activeOutputs</code> (or <code>signals</code>).</td>
                 <td><pre><code>// Approach 1: direct signal key return (without O: 1)
 if (this.conflictDetected) {
   return { RerouteOrder: 1, severity: 'HIGH' };
